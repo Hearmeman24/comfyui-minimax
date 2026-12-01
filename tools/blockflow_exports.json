@@ -1,0 +1,32 @@
+{
+  "minimax-h3-t2v": {
+    "workflow": "workflows/MiniMax H3/MiniMax - T2V - Custom Prompt.json",
+    "ui_graph": "6e468aae2b294cde7e32b71e4355929e54d7b4af05306c1f67be8bfcc7e7115f",
+    "api": "32288a949d0b4d68f19e5223796060cebdf23f80e4abc2a18b9676024081a8fd"
+  },
+  "minimax-h3-i2v": {
+    "workflow": "workflows/MiniMax H3/MiniMax - I2V - Custom Prompt.json",
+    "ui_graph": "13a81f6449bc490fdd96ddff9fa0f21eaf60f0620612ca86e6a02993a25c2368",
+    "api": "3c6005267c018dfc48fcff004f27a6fc319f87eb7fbc248fb4f02ebdf521ae46"
+  },
+  "minimax-h3-r2v": {
+    "workflow": "workflows/MiniMax H3/MiniMax - R2V - Auto Prompt.json",
+    "ui_graph": "faafd158fb3083ceba2ebb8b73bd69aefd058058b492a6712158fc4308c143b8",
+    "api": "348faa0960ea997e5650b0991ce90613162fd2be8ad480d83a31a0c213c9753e"
+  },
+  "minimax-h3-t2v-upscale": {
+    "workflow": "workflows/MiniMax H3/Upscaling/MiniMax - T2V - Custom Prompt - Upscaling.json",
+    "ui_graph": "746229c628c40fd861febbbd88a606b3bea86d8fb7b62f8a4fff1f1e5f0bfb75",
+    "api": "64c64e1cc960cbdcf9927c2814c42e3754f970b6fe80c736bfc8a612d346c90d"
+  },
+  "minimax-h3-i2v-upscale": {
+    "workflow": "workflows/MiniMax H3/Upscaling/MiniMax - I2V - Custom Prompt - Upscaling.json",
+    "ui_graph": "28b3581249cfcecea53361f011749259d7f684c002be93efcba3b9375307193d",
+    "api": "fe814f7eed55913880e7b33180b4a42c1dc4702448a2e6bb9e7550f20c7dd0f3"
+  },
+  "minimax-h3-r2v-upscale": {
+    "workflow": "workflows/MiniMax H3/Upscaling/MiniMax - R2V - Auto Prompt - Upscaling.json",
+    "ui_graph": "b1fd41f79c2896a1360606bade952386ebd4d49b98e14946fc9d00c7b6f33feb",
+    "api": "2086567b9ee1a5a7161cf26422e9c52518f7a2c009818960bb018b83b1e12cc4"
+  }
+}

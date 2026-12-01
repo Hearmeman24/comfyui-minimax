@@ -781,6 +781,8 @@ def main() -> int:
     subprocess.run([sys.executable, str(REPO / "tools" / "test_ph3_provisioner.py")], check=True)
     subprocess.run([sys.executable, str(REPO / "tools" / "test_minimax_image_provisioner.py")], check=True)
     subprocess.run([sys.executable, str(REPO / "tools" / "test_auto_prompt.py")], check=True)
+    subprocess.run([sys.executable, str(REPO / "tools" / "test_check_blockflow.py")], check=True)
+    subprocess.run([sys.executable, str(REPO / "tools" / "check_blockflow.py")], check=True)
     print("✅ all minimax_quant profiles consistent; fallbacks are safe")
     return 0
 
