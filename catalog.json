@@ -43,10 +43,7 @@
         },
         {
           "label": "Sampler",
-          "value": [
-            "euler",
-            "res_multistep"
-          ]
+          "value": "euler"
         },
         {
           "label": "Scheduler",
@@ -54,18 +51,15 @@
         },
         {
           "label": "Turbo LoRA",
-          "value": "LightX2V 8-step turbo LoRA"
+          "value": "Pika 8-step turbo LoRA"
         },
         {
           "label": "Steps",
-          "value": [
-            "8 with the turbo LoRA at full strength",
-            "10-12 with the turbo LoRA at lower strength for better quality"
-          ]
+          "value": "8"
         },
         {
           "label": "Shift",
-          "value": "6 when using the turbo LoRA"
+          "value": "12 video, 3 audio"
         }
       ]
     },
@@ -109,10 +103,7 @@
         },
         {
           "label": "Sampler",
-          "value": [
-            "euler",
-            "res_multistep"
-          ]
+          "value": "euler"
         },
         {
           "label": "Scheduler",
@@ -120,18 +111,15 @@
         },
         {
           "label": "Turbo LoRA",
-          "value": "LightX2V 8-step turbo LoRA"
+          "value": "Pika 8-step turbo LoRA"
         },
         {
           "label": "Steps",
-          "value": [
-            "8 with the turbo LoRA at full strength",
-            "10-12 with the turbo LoRA at lower strength for better quality"
-          ]
+          "value": "8"
         },
         {
           "label": "Shift",
-          "value": "6 when using the turbo LoRA"
+          "value": "12 video, 3 audio"
         }
       ]
     },
@@ -178,10 +166,7 @@
         },
         {
           "label": "Sampler",
-          "value": [
-            "euler",
-            "res_multistep"
-          ]
+          "value": "euler"
         },
         {
           "label": "Scheduler",
@@ -189,18 +174,15 @@
         },
         {
           "label": "Turbo LoRA",
-          "value": "LightX2V 8-step turbo LoRA"
+          "value": "Pika 8-step turbo LoRA"
         },
         {
           "label": "Steps",
-          "value": [
-            "8 with the turbo LoRA at full strength",
-            "10-12 with the turbo LoRA at lower strength for better quality"
-          ]
+          "value": "8"
         },
         {
           "label": "Shift",
-          "value": "6 when using the turbo LoRA"
+          "value": "12 video, 3 audio"
         }
       ]
     },
@@ -290,10 +272,7 @@
         },
         {
           "label": "Sampler",
-          "value": [
-            "euler",
-            "res_multistep"
-          ]
+          "value": "euler"
         },
         {
           "label": "Scheduler",
@@ -301,18 +280,15 @@
         },
         {
           "label": "Turbo LoRA",
-          "value": "LightX2V 8-step turbo LoRA"
+          "value": "Pika 8-step turbo LoRA"
         },
         {
           "label": "Steps",
-          "value": [
-            "8 with the turbo LoRA at full strength",
-            "10-12 with the turbo LoRA at lower strength for better quality"
-          ]
+          "value": "8"
         },
         {
           "label": "Shift",
-          "value": "6 when using the turbo LoRA"
+          "value": "12 video, 3 audio"
         }
       ]
     },
@@ -355,10 +331,7 @@
         },
         {
           "label": "Sampler",
-          "value": [
-            "euler",
-            "res_multistep"
-          ]
+          "value": "euler"
         },
         {
           "label": "Scheduler",
@@ -366,18 +339,15 @@
         },
         {
           "label": "Turbo LoRA",
-          "value": "LightX2V 8-step turbo LoRA"
+          "value": "Pika 8-step turbo LoRA"
         },
         {
           "label": "Steps",
-          "value": [
-            "8 with the turbo LoRA at full strength",
-            "10-12 with the turbo LoRA at lower strength for better quality"
-          ]
+          "value": "8"
         },
         {
           "label": "Shift",
-          "value": "6 when using the turbo LoRA"
+          "value": "12 video, 3 audio"
         }
       ]
     },
@@ -553,10 +523,7 @@
         },
         {
           "label": "Sampler",
-          "value": [
-            "euler",
-            "res_multistep"
-          ]
+          "value": "euler"
         },
         {
           "label": "Scheduler",
@@ -564,18 +531,15 @@
         },
         {
           "label": "Turbo LoRA",
-          "value": "LightX2V 8-step turbo LoRA"
+          "value": "Pika 8-step turbo LoRA"
         },
         {
           "label": "Steps",
-          "value": [
-            "8 with the turbo LoRA at full strength",
-            "10-12 with the turbo LoRA at lower strength for better quality"
-          ]
+          "value": "8"
         },
         {
           "label": "Shift",
-          "value": "6 when using the turbo LoRA"
+          "value": "12 video, 3 audio"
         }
       ]
     },
@@ -620,10 +584,7 @@
         },
         {
           "label": "Sampler",
-          "value": [
-            "euler",
-            "res_multistep"
-          ]
+          "value": "euler"
         },
         {
           "label": "Scheduler",
@@ -631,18 +592,15 @@
         },
         {
           "label": "Turbo LoRA",
-          "value": "LightX2V 8-step turbo LoRA"
+          "value": "Pika 8-step turbo LoRA"
         },
         {
           "label": "Steps",
-          "value": [
-            "8 with the turbo LoRA at full strength",
-            "10-12 with the turbo LoRA at lower strength for better quality"
-          ]
+          "value": "8"
         },
         {
           "label": "Shift",
-          "value": "6 when using the turbo LoRA"
+          "value": "12 video, 3 audio"
         }
       ]
     },
@@ -690,10 +648,7 @@
         },
         {
           "label": "Sampler",
-          "value": [
-            "euler",
-            "res_multistep"
-          ]
+          "value": "euler"
         },
         {
           "label": "Scheduler",
@@ -701,18 +656,15 @@
         },
         {
           "label": "Turbo LoRA",
-          "value": "LightX2V 8-step turbo LoRA"
+          "value": "Pika 8-step turbo LoRA"
         },
         {
           "label": "Steps",
-          "value": [
-            "8 with the turbo LoRA at full strength",
-            "10-12 with the turbo LoRA at lower strength for better quality"
-          ]
+          "value": "8"
         },
         {
           "label": "Shift",
-          "value": "6 when using the turbo LoRA"
+          "value": "12 video, 3 audio"
         }
       ]
     },
@@ -758,10 +710,7 @@
         },
         {
           "label": "Sampler",
-          "value": [
-            "euler",
-            "res_multistep"
-          ]
+          "value": "euler"
         },
         {
           "label": "Scheduler",
@@ -769,18 +718,15 @@
         },
         {
           "label": "Turbo LoRA",
-          "value": "LightX2V 8-step turbo LoRA"
+          "value": "Pika 8-step turbo LoRA"
         },
         {
           "label": "Steps",
-          "value": [
-            "8 with the turbo LoRA at full strength",
-            "10-12 with the turbo LoRA at lower strength for better quality"
-          ]
+          "value": "8"
         },
         {
           "label": "Shift",
-          "value": "6 when using the turbo LoRA"
+          "value": "12 video, 3 audio"
         }
       ]
     },
@@ -824,10 +770,7 @@
         },
         {
           "label": "Sampler",
-          "value": [
-            "euler",
-            "res_multistep"
-          ]
+          "value": "euler"
         },
         {
           "label": "Scheduler",
@@ -835,18 +778,15 @@
         },
         {
           "label": "Turbo LoRA",
-          "value": "LightX2V 8-step turbo LoRA"
+          "value": "Pika 8-step turbo LoRA"
         },
         {
           "label": "Steps",
-          "value": [
-            "8 with the turbo LoRA at full strength",
-            "10-12 with the turbo LoRA at lower strength for better quality"
-          ]
+          "value": "8"
         },
         {
           "label": "Shift",
-          "value": "6 when using the turbo LoRA"
+          "value": "12 video, 3 audio"
         }
       ]
     },

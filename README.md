@@ -16,9 +16,9 @@ Click Edit Template and open the environment variables tab. Set `download_minima
 is off by default, and a pod without it boots a working but empty ComfyUI, so the workflows open
 with blank loader dropdowns and look broken. The full list is in the next section.
 
-Give the pod a network volume of at least 90 GB for the default quantized models. 100 GB is
-comfortable and leaves room for your outputs. Full bf16 is much larger: use at least 180 GB, or
-200 GB to leave comfortable output space.
+Give the pod a network volume of at least 110 GB for the default quantized models. 120 GB is
+comfortable and leaves room for your outputs. Full bf16 is much larger: use at least 200 GB, or
+220 GB to leave comfortable output space.
 
 If you want your own CivitAI LoRAs or checkpoints on the pod, set `civitai_token` and the ID
 variables below. The steps are
@@ -58,17 +58,19 @@ The template also installs the
 [MiniMax H3 Latent Upscaler nodes](https://github.com/LBH-123-AI/Comfyui_Minimax_h3_latent_Upscaler),
 [RES4LYF](https://github.com/ClownsharkBatwing/RES4LYF), and the
 [ComfyUI Nvidia VFX nodes](https://github.com/Comfy-Org/ComfyUI_Nvidia_VFX_Nodes)
-(the pack previously published as Nvidia RTX Nodes). None of the shipped workflows use RES4LYF or
-the Nvidia nodes until you add them yourself. When `download_minimax_h3` is true, the latent
-upscaler's 3D fp16 weight is downloaded to `models/latent_upscale_models`. Five ready-to-run
-latent-upscaling workflows are installed under `MiniMax H3/Upscaling`; the six standard workflows
-remain unchanged.
+(the pack previously published as Nvidia RTX Nodes). None of the shipped workflows use RES4LYF
+or the Latent Upscaler nodes until you add them yourself (the upscaler's 3D fp16 weight is still
+downloaded to `models/latent_upscale_models`). Five upscaling workflows are installed under
+`MiniMax H3/Upscaling`. They enlarge the draft to 2K with RTX Super Resolution, refine it with the
+Pika, Sharp and IC LoRAs using the draft as the reference, then finish with 1.5x RTX Super
+Resolution and 2x RTX Frame Interpolation.
 
 The same download also fetches Comfy-Org's int8 Sol video decoder,
 `minimax_h3_sol_vae_int8_convrot.safetensors` (about 1.85 GB), into `models/vae`. The bundled
 workflows stay on `minimax_h3_video_vae_fp16.safetensors`, because image-to-video and RefMod still
 encode with that VAE. Select the Sol file in the VAE dropdown when you want the faster decoder.
-The default 8-step turbo LoRAs are the LightX2V v1.1 768p builds.
+The default turbo LoRAs are the Pika 8-step HD builds: FL2VA for T2V and I2V, Ref2VA for R2V. The
+latest LightX2V 8-step builds (FL2V v1.2 and Ref2V v1.1) are also downloaded as manual options.
 
 ## MiniMax H3 Image
 

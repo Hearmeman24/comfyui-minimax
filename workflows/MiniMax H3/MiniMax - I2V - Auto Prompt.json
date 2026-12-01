@@ -1,8 +1,8 @@
 {
   "id": "f2c401be-8cad-4b93-83f5-8b3307974678",
   "revision": 0,
-  "last_node_id": 180,
-  "last_link_id": 351,
+  "last_node_id": 181,
+  "last_link_id": 355,
   "nodes": [
     {
       "id": 121,
@@ -327,7 +327,7 @@
         {
           "name": "sigmas",
           "type": "SIGMAS",
-          "link": 316
+          "link": 352
         },
         {
           "name": "latent_image",
@@ -376,7 +376,7 @@
         {
           "name": "model",
           "type": "MODEL",
-          "link": 311
+          "link": 354
         },
         {
           "name": "conditioning",
@@ -673,15 +673,7 @@
         "videopreview": {
           "hidden": false,
           "paused": false,
-          "params": {
-            "filename": "AnimateDiff_00686-audio.mp4",
-            "subfolder": "",
-            "type": "output",
-            "format": "video/h264-mp4",
-            "frame_rate": 24,
-            "workflow": "AnimateDiff_00686.png",
-            "fullpath": "/ComfyUI/output/AnimateDiff_00686-audio.mp4"
-          }
+          "params": {}
         }
       },
       "widgets_values_named": {
@@ -698,15 +690,7 @@
         "videopreview": {
           "hidden": false,
           "paused": false,
-          "params": {
-            "filename": "AnimateDiff_00686-audio.mp4",
-            "subfolder": "",
-            "type": "output",
-            "format": "video/h264-mp4",
-            "frame_rate": 24,
-            "workflow": "AnimateDiff_00686.png",
-            "fullpath": "/ComfyUI/output/AnimateDiff_00686-audio.mp4"
-          }
+          "params": {}
         }
       }
     },
@@ -971,7 +955,7 @@
         {
           "name": "model",
           "type": "MODEL",
-          "link": 349
+          "link": 355
         }
       ],
       "outputs": [
@@ -979,7 +963,7 @@
           "name": "SIGMAS",
           "type": "SIGMAS",
           "links": [
-            350
+            352
           ]
         }
       ],
@@ -998,80 +982,6 @@
         "steps": 8,
         "denoise": 1
       }
-    },
-    {
-      "id": 148,
-      "type": "ExtendIntermediateSigmas",
-      "pos": [
-        -1851.4229850314766,
-        5140.002678964271
-      ],
-      "size": [
-        277.1353515625,
-        130
-      ],
-      "flags": {},
-      "order": 22,
-      "mode": 4,
-      "inputs": [
-        {
-          "name": "sigmas",
-          "type": "SIGMAS",
-          "link": 350
-        }
-      ],
-      "outputs": [
-        {
-          "name": "SIGMAS",
-          "type": "SIGMAS",
-          "links": [
-            316
-          ]
-        }
-      ],
-      "properties": {
-        "cnr_id": "comfy-core",
-        "ver": "0.30.1",
-        "Node name for S&R": "ExtendIntermediateSigmas"
-      },
-      "widgets_values": [
-        2,
-        0.8,
-        0,
-        "linear"
-      ],
-      "widgets_values_named": {
-        "steps": 2,
-        "start_at_sigma": 0.8,
-        "end_at_sigma": 0,
-        "spacing": "linear"
-      }
-    },
-    {
-      "id": 179,
-      "type": "Note",
-      "pos": [
-        -1841.152948354231,
-        5342.286682349416
-      ],
-      "size": [
-        234.61203972343515,
-        88
-      ],
-      "flags": {},
-      "order": 10,
-      "mode": 0,
-      "inputs": [],
-      "outputs": [],
-      "properties": {},
-      "widgets_values": [
-        "^ Optional can add more detail"
-      ],
-      "widgets_values_named": {
-        "text": "^ Optional can add more detail"
-      },
-      "color": "#432",
-      "bgcolor": "#653"
     },
     {
       "id": 174,
@@ -1206,7 +1116,7 @@
       ],
       "size": [
         272.85090151491295,
-        127.05421216136529
+        150
       ],
       "flags": {},
       "order": 12,
@@ -1316,8 +1226,7 @@
           "name": "MODEL",
           "type": "MODEL",
           "links": [
-            311,
-            349
+            353
           ]
         }
       ],
@@ -1325,15 +1234,22 @@
       "properties": {
         "cnr_id": "comfy-core",
         "ver": "0.30.1",
-        "Node name for S&R": "LoraLoaderModelOnly"
+        "Node name for S&R": "LoraLoaderModelOnly",
+        "models": [
+          {
+            "name": "pika_h3_flex_turbo_8step_hd_fl2va.safetensors",
+            "url": "https://huggingface.co/Pika-Labs/Pika-H3-Flex-Turbo-LoRA/resolve/main/pika_h3_flex_turbo_8step_hd_fl2va.safetensors",
+            "directory": "loras"
+          }
+        ]
       },
       "widgets_values": [
-        "minimax_h3_fl2v_turbo_8step_v1.1_768p_comfyui_bf16.safetensors",
-        0.8
+        "pika_h3_flex_turbo_8step_hd_fl2va.safetensors",
+        1
       ],
       "widgets_values_named": {
-        "lora_name": "minimax_h3_fl2v_turbo_8step_v1.1_768p_comfyui_bf16.safetensors",
-        "strength_model": 0.8
+        "lora_name": "pika_h3_flex_turbo_8step_hd_fl2va.safetensors",
+        "strength_model": 1
       },
       "color": "#322",
       "bgcolor": "#533"
@@ -1387,6 +1303,71 @@
       },
       "color": "#232",
       "bgcolor": "#353"
+    },
+    {
+      "id": 181,
+      "type": "MiniMaxH3SigmaShift",
+      "pos": [
+        -1848.4015526074531,
+        5142.071808397967
+      ],
+      "size": [
+        277,
+        82
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "model",
+          "name": "model",
+          "type": "MODEL",
+          "link": 353
+        },
+        {
+          "localized_name": "shift_video",
+          "name": "shift_video",
+          "type": "FLOAT",
+          "widget": {
+            "name": "shift_video"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "shift_audio",
+          "name": "shift_audio",
+          "type": "FLOAT",
+          "widget": {
+            "name": "shift_audio"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "MODEL",
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            354,
+            355
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.45.0",
+        "Node name for S&R": "MiniMaxH3SigmaShift"
+      },
+      "widgets_values": [
+        12,
+        3
+      ],
+      "widgets_values_named": {
+        "shift_video": 12,
+        "shift_audio": 3
+      }
     }
   ],
   "links": [
@@ -1535,22 +1516,6 @@
       "MODEL"
     ],
     [
-      311,
-      158,
-      0,
-      149,
-      0,
-      "MODEL"
-    ],
-    [
-      316,
-      148,
-      0,
-      153,
-      3,
-      "SIGMAS"
-    ],
-    [
       334,
       137,
       0,
@@ -1639,28 +1604,44 @@
       "IMAGE"
     ],
     [
-      349,
-      158,
-      0,
-      178,
-      0,
-      "MODEL"
-    ],
-    [
-      350,
-      178,
-      0,
-      148,
-      0,
-      "SIGMAS"
-    ],
-    [
       351,
       180,
       0,
       174,
       5,
       "STRING"
+    ],
+    [
+      352,
+      178,
+      0,
+      153,
+      3,
+      "SIGMAS"
+    ],
+    [
+      353,
+      158,
+      0,
+      181,
+      0,
+      "MODEL"
+    ],
+    [
+      354,
+      181,
+      0,
+      149,
+      0,
+      "MODEL"
+    ],
+    [
+      355,
+      181,
+      0,
+      178,
+      0,
+      "MODEL"
     ]
   ],
   "groups": [

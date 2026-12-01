@@ -15,7 +15,7 @@ It comes with fifteen workflows. These are the six standard workflows:
 - MiniMax - R2V - Auto Prompt: reference-driven, with the reference
   manager and the prompt written for you. See below.
 
-The MiniMax H3/Upscaling folder adds five 2x latent-upscaling variants
+The MiniMax H3/Upscaling folder adds five upscaling variants
 of the curated T2V, I2V and R2V workflows.
 
 MiniMax - RefMod generates with saved RefMods. Select one in Load H3 RefMods
@@ -126,25 +126,21 @@ the quant you ask for is downloaded, and the workflows are pointed at
 those files automatically, so you never touch a dropdown. If you set a
 value that is not on the list, the pod tells you and uses int8.
 
-The default quantized set needs at least a 90 GB network volume. The full
-bf16 set needs at least 180 GB; 200 GB leaves comfortable room for outputs.
+The default quantized set needs at least a 110 GB network volume. The full
+bf16 set needs at least 200 GB; 220 GB leaves comfortable room for outputs.
 
 ## Turbo LoRAs
 
-The T2V, I2V and R2V workflows sample through a distilled turbo LoRA
-from lightx2v. The template downloads the three builds listed below.
+The T2V, I2V and R2V workflows make the draft with a Pika 8-step turbo
+LoRA: Euler, Simple, 8 steps, shift 12 video / 3 audio. The template also
+downloads the latest LightX2V 8-step builds as manual options.
 
-| LoRA in the dropdown | Steps | Strength | Sigma shift |
-|---|---|---|---|
-| minimax_h3_fl2v_turbo_4step_v1.2_768p_comfyui_bf16 | 4 | Check upstream guidance | Check upstream guidance |
-| minimax_h3_fl2v_turbo_8step_v1.1_768p_comfyui_bf16 | 8 | 1.0 | 6 video / 3 audio |
-| minimax_h3_ref2v_turbo_8step_v1.1_768p_comfyui_bf16 | 8 | 1.0 | 6 video / 3 audio |
-
-The five curated T2V, I2V and R2V workflows keep their tuned 8-step 768p
-defaults. The 4-step v1.2 build is downloaded as a manual T2V/I2V option,
-but no bundled workflow selects it. LightX2V has not yet added v1.2 to its
-published settings table, so confirm its strength and shift guidance before
-switching.
+| LoRA in the dropdown | Steps | Used by |
+|---|---|---|
+| pika_h3_flex_turbo_8step_hd_fl2va | 8 | T2V and I2V |
+| pika_h3_flex_turbo_8step_hd_ref2va | 8 | R2V |
+| minimax_h3_fl2v_turbo_8step_v1.2_768p_comfyui_bf16 | 8 | Manual option for T2V and I2V |
+| minimax_h3_ref2v_turbo_8step_v1.1_768p_comfyui_bf16 | 8 | Manual option for R2V |
 
 ## Sol video decoder
 
@@ -155,16 +151,25 @@ workflows keep minimax_h3_video_vae_fp16 on the VAE loader, because
 image-to-video and RefMod still encode with that file. Pick the Sol
 file in the VAE dropdown when you only need a faster decode.
 
-## Latent upscaling
+## Upscaling
 
-The MiniMax H3 Latent Upscaler node pack is installed on this template.
-With download_minimax_h3 set to true, its 3D fp16 weight is downloaded
-to models/latent_upscale_models. Add “Minimax H3 Latent Upscaler (3D)”
-to your graph to use it. Five ready-to-run upscaling workflows are in the
-MiniMax H3/Upscaling folder; the six standard workflows remain unchanged.
+The five workflows in MiniMax H3/Upscaling save the normal draft, then a
+finished version with a 2160 px short edge at 48 fps and the draft's audio.
+Every setting you need is on the main page. The steps run in two
+subgraphs you never need to open:
 
-This upscales MiniMax's latent before decoding. It can shorten the
-high-resolution part of a workflow, but it does not reduce peak VRAM.
+- IC Upscale: enlarges the draft to a 1440 px short edge with RTX Super
+  Resolution, then refines it in 3 steps with the Pika, Sharp and IC
+  LoRAs, using the draft as its reference. In T2V and I2V, add LoRAs for this step in
+  the Upscaling LoRAs (Ref2VA) box on the main page. R2V uses its normal
+  LoRA box for both the draft and this step.
+- RTX Finish: 1.5x RTX Super Resolution, then 2x RTX Frame
+  Interpolation.
+
+If a clip is too slow or runs out of memory, try setting short_edge on
+IC Upscale to 1088. These workflows don't use the Minimax H3
+Latent Upscaler (3D) node; it and its weight are still installed for
+your own graphs.
 
 ## Spectrum
 
