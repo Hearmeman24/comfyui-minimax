@@ -484,7 +484,7 @@
       "id": "minimax-h3-image-to-video-auto-prompt-upscale",
       "file": "workflows/MiniMax H3/Upscaling/MiniMax - I2V - Auto Prompt - Upscaling.json",
       "title": "MiniMax H3 image to video · Auto Prompt + upscale",
-      "description": "One-click MiniMax H3 image-to-video: AI writes the prompt, then a 2x upscale sharpens it. Great for AI influencers and cartoons.",
+      "description": "One-click MiniMax H3 image-to-video: AI writes the prompt, then your video is upscaled to 2160p at 48 fps. Great for AI influencers.",
       "model": "MiniMax H3",
       "output": "Video",
       "tags": [
@@ -510,7 +510,7 @@
         "Video",
         "Audio"
       ],
-      "body": "MiniMax H3 is an open AI video model that generates video **with sound** in one pass: voices, sound effects and ambience come out already synced to the picture. Load an image, type a short idea, and Gemini 3 Flash writes the prompt. A 2x upscale pass finishes the clip.\n\n**Great for:**\n- The most hands-off way to animate an AI influencer\n- Cartoon and anime character animation\n- Polished clips for social media\n\n### How it works\n1. Add your OpenRouter API key.\n2. Load your image and type a short idea.\n3. Run it. You get the base video and a 2x upscaled version, both with audio.\n\n### Make it yours with LoRAs\nThis workflow supports LoRAs. Grab character, style, anime or cartoon LoRAs from [CivitAI](https://civitai.com) or [Hugging Face](https://huggingface.co), drop them into the LoRA loader, and keep your AI character looking the same in every shot.",
+      "body": "MiniMax H3 is an open AI video model that generates video **with sound** in one pass: voices, sound effects and ambience come out already synced to the picture. Load an image, type a short idea, and Gemini 3 Flash writes the prompt. IC then refines the clip at 2K, and RTX finishes it at 2160p and 48 fps.\n\n**Great for:**\n- The most hands-off way to animate an AI influencer\n- Cartoon and anime character animation\n- Polished clips for social media\n\n### How it works\n1. Add your OpenRouter API key.\n2. Load your image and type a short idea.\n3. Run it. You get the base video and an upscaled version at 2160p and 48 fps, both with audio.\n\n### Make it yours with LoRAs\nThis workflow supports LoRAs. Grab character, style, anime or cartoon LoRAs from [CivitAI](https://civitai.com) or [Hugging Face](https://huggingface.co). Add them to the main LoRA loader for the base video. For the upscale, add Ref2VA-compatible LoRAs to **Upscaling LoRAs (Ref2VA)**. Both loaders are on the main page.",
       "settings": [
         {
           "label": "GPU",
@@ -547,7 +547,7 @@
       "id": "minimax-h3-image-to-video-upscale",
       "file": "workflows/MiniMax H3/Upscaling/MiniMax - I2V - Custom Prompt - Upscaling.json",
       "title": "MiniMax H3 image to video + upscale",
-      "description": "MiniMax H3 image-to-video with sound and a 2x latent upscale. Animate your AI influencer or cartoon character in sharper quality.",
+      "description": "MiniMax H3 image-to-video with sound, upscaled to 2160p at 48 fps. Animate your AI influencer or cartoon character in sharper quality.",
       "model": "MiniMax H3",
       "output": "Video",
       "tags": [
@@ -571,7 +571,7 @@
         "Video",
         "Audio"
       ],
-      "body": "MiniMax H3 is an open AI video model that generates video **with sound** in one pass: voices, sound effects and ambience come out already synced to the picture. This version starts from your image and adds a 2x latent upscale pass for a sharper result.\n\n**Great for:**\n- High-quality AI influencer animations\n- Crisp cartoon and character clips\n- Portrait and product videos\n\n### How it works\n1. Load your image and describe the motion.\n2. Run the base generation.\n3. The upscale pass saves a sharper second version with audio.\n\n### Make it yours with LoRAs\nThis workflow supports LoRAs. Grab character, style, anime or cartoon LoRAs from [CivitAI](https://civitai.com) or [Hugging Face](https://huggingface.co), drop them into the LoRA loader, and keep your AI character looking the same in every shot.",
+      "body": "MiniMax H3 is an open AI video model that generates video **with sound** in one pass: voices, sound effects and ambience come out already synced to the picture. This version starts from your image. IC refines the clip at 2K, and RTX finishes it at 2160p and 48 fps.\n\n**Great for:**\n- High-quality AI influencer animations\n- Crisp cartoon and character clips\n- Portrait and product videos\n\n### How it works\n1. Load your image and describe the motion.\n2. Run the base generation.\n3. The upscale saves a second version at 2160p and 48 fps. Both versions have audio.\n\n### Make it yours with LoRAs\nThis workflow supports LoRAs. Grab character, style, anime or cartoon LoRAs from [CivitAI](https://civitai.com) or [Hugging Face](https://huggingface.co). Add them to the main LoRA loader for the base video. For the upscale, add Ref2VA-compatible LoRAs to **Upscaling LoRAs (Ref2VA)**. Both loaders are on the main page.",
       "settings": [
         {
           "label": "GPU",
@@ -608,7 +608,7 @@
       "id": "minimax-h3-reference-to-video-auto-prompt-upscale",
       "file": "workflows/MiniMax H3/Upscaling/MiniMax - R2V - Auto Prompt - Upscaling.json",
       "title": "MiniMax H3 reference to video · Auto Prompt + upscale",
-      "description": "MiniMax H3 reference-to-video with auto prompting and a 2x upscale. Keep your AI character consistent in sharp AI video with sound.",
+      "description": "MiniMax H3 reference-to-video with auto prompting, upscaled to 2160p at 48 fps. Keep your AI character consistent, with sound.",
       "model": "MiniMax H3",
       "output": "Video",
       "tags": [
@@ -635,7 +635,7 @@
         "Video",
         "Audio"
       ],
-      "body": "MiniMax H3 is an open AI video model that generates video **with sound** in one pass: voices, sound effects and ambience come out already synced to the picture. Give it references of your character, let AI write the prompt, and get a sharper 2x upscaled clip at the end.\n\n**Great for:**\n- High-quality, consistent AI influencer videos\n- Recurring cartoon characters in polished clips\n- Longer 7-second scenes\n\n### How it works\n1. Add your OpenRouter API key.\n2. Add your references and type a short idea.\n3. Run it. You get the base video and a 2x upscaled version, both with audio.\n\n### Make it yours with LoRAs\nThis workflow supports LoRAs. Grab character, style, anime or cartoon LoRAs from [CivitAI](https://civitai.com) or [Hugging Face](https://huggingface.co), drop them into the LoRA loader, and keep your AI character looking the same in every shot.",
+      "body": "MiniMax H3 is an open AI video model that generates video **with sound** in one pass: voices, sound effects and ambience come out already synced to the picture. Give it references of your character and let AI write the prompt. IC then refines the clip at 2K, and RTX finishes it at 2160p and 48 fps.\n\n**Great for:**\n- High-quality, consistent AI influencer videos\n- Recurring cartoon characters in polished clips\n- Longer 7-second scenes\n\n### How it works\n1. Add your OpenRouter API key.\n2. Add your references and type a short idea.\n3. Run it. You get the base video and an upscaled version at 2160p and 48 fps, both with audio.\n\n### Make it yours with LoRAs\nThis workflow supports LoRAs. Grab character, style, anime or cartoon LoRAs from [CivitAI](https://civitai.com) or [Hugging Face](https://huggingface.co), and add them to the LoRA loader. It's used for both the base video and the upscale.",
       "settings": [
         {
           "label": "GPU",
@@ -672,7 +672,7 @@
       "id": "minimax-h3-text-to-video-auto-prompt-upscale",
       "file": "workflows/MiniMax H3/Upscaling/MiniMax - T2V - Auto Prompt - Upscaling.json",
       "title": "MiniMax H3 text to video · Auto Prompt + upscale",
-      "description": "The easiest MiniMax H3 text-to-video: AI writes your prompt, then a 2x upscale sharpens the AI video. Audio included.",
+      "description": "The easiest MiniMax H3 text-to-video: AI writes your prompt, then your video is upscaled to 2160p at 48 fps. Audio included.",
       "model": "MiniMax H3",
       "output": "Video",
       "tags": [
@@ -697,7 +697,7 @@
         "Video",
         "Audio"
       ],
-      "body": "MiniMax H3 is an open AI video model that generates video **with sound** in one pass: voices, sound effects and ambience come out already synced to the picture. Type a short idea, let Gemini 3 Flash write the full prompt, and get an upscaled clip at the end.\n\n**Great for:**\n- Polished AI influencer and character clips with minimal effort\n- Cartoon and animated shorts\n- Testing many video ideas quickly\n\n### How it works\n1. Add your OpenRouter API key.\n2. Type a short idea.\n3. Run it. You get the base video and a sharper 2x upscaled version, both with audio.\n\n### Make it yours with LoRAs\nThis workflow supports LoRAs. Grab character, style, anime or cartoon LoRAs from [CivitAI](https://civitai.com) or [Hugging Face](https://huggingface.co), drop them into the LoRA loader, and keep your AI character looking the same in every shot.",
+      "body": "MiniMax H3 is an open AI video model that generates video **with sound** in one pass: voices, sound effects and ambience come out already synced to the picture. Type a short idea and let Gemini 3 Flash write the full prompt. IC then refines the clip at 2K, and RTX finishes it at 2160p and 48 fps.\n\n**Great for:**\n- Polished AI influencer and character clips with minimal effort\n- Cartoon and animated shorts\n- Testing many video ideas quickly\n\n### How it works\n1. Add your OpenRouter API key.\n2. Type a short idea.\n3. Run it. You get the base video and an upscaled version at 2160p and 48 fps, both with audio.\n\n### Make it yours with LoRAs\nThis workflow supports LoRAs. Grab character, style, anime or cartoon LoRAs from [CivitAI](https://civitai.com) or [Hugging Face](https://huggingface.co). Add them to the main LoRA loader for the base video. For the upscale, add Ref2VA-compatible LoRAs to **Upscaling LoRAs (Ref2VA)**. Both loaders are on the main page.",
       "settings": [
         {
           "label": "GPU",
@@ -734,7 +734,7 @@
       "id": "minimax-h3-text-to-video-upscale",
       "file": "workflows/MiniMax H3/Upscaling/MiniMax - T2V - Custom Prompt - Upscaling.json",
       "title": "MiniMax H3 text to video + upscale",
-      "description": "MiniMax H3 text-to-video with sound, plus a 2x latent upscale for sharper AI video. Built for AI influencer, character and cartoon content.",
+      "description": "MiniMax H3 text-to-video with sound, upscaled to 2160p at 48 fps. Built for AI influencer, character and cartoon content.",
       "model": "MiniMax H3",
       "output": "Video",
       "tags": [
@@ -757,7 +757,7 @@
         "Video",
         "Audio"
       ],
-      "body": "MiniMax H3 is an open AI video model that generates video **with sound** in one pass: voices, sound effects and ambience come out already synced to the picture. This version adds a 2x latent upscale pass, so you get the normal clip and a sharper upscaled one.\n\n**Great for:**\n- Higher-quality AI influencer videos\n- Cartoon and animated shorts that need crisp detail\n- Clips you want to post in better resolution\n\n### How it works\n1. Write your scene prompt.\n2. Run the base generation.\n3. The upscale pass refines it and saves both versions with audio.\n\n### Make it yours with LoRAs\nThis workflow supports LoRAs. Grab character, style, anime or cartoon LoRAs from [CivitAI](https://civitai.com) or [Hugging Face](https://huggingface.co), drop them into the LoRA loader, and keep your AI character looking the same in every shot.",
+      "body": "MiniMax H3 is an open AI video model that generates video **with sound** in one pass: voices, sound effects and ambience come out already synced to the picture. This version saves the normal clip, then an upscaled one: IC refines it at 2K, and RTX finishes it at 2160p and 48 fps.\n\n**Great for:**\n- Higher-quality AI influencer videos\n- Cartoon and animated shorts that need crisp detail\n- Clips you want to post in better resolution\n\n### How it works\n1. Write your scene prompt.\n2. Run the base generation.\n3. The upscale saves a second version at 2160p and 48 fps. Both versions have audio.\n\n### Make it yours with LoRAs\nThis workflow supports LoRAs. Grab character, style, anime or cartoon LoRAs from [CivitAI](https://civitai.com) or [Hugging Face](https://huggingface.co). Add them to the main LoRA loader for the base video. For the upscale, add Ref2VA-compatible LoRAs to **Upscaling LoRAs (Ref2VA)**. Both loaders are on the main page.",
       "settings": [
         {
           "label": "GPU",
