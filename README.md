@@ -108,4 +108,9 @@ three notes into the top of that same list on first boot: Welcome, Adding Models
 Troubleshooting. The Welcome note covers writing a prompt H3 responds to, which is most of the
 difference between MiniMax's demo reels and a clip that comes out near-silent.
 
+Six workflows can also run from BlockFlow Studio's Remote ComfyUI block, with the default int8
+models: T2V Custom Prompt, I2V Custom Prompt, R2V Auto Prompt, and the Upscaling version of each.
+Studio runs the versions built into the template, not edits you make in ComfyUI. Their labels live
+in `.blockflow/`, not in the workflow files.
+
 [My other templates](https://docs.google.com/spreadsheets/d/1NfbfZLzE9GIAD5B_y6xjK1IdW95c14oS1JuIG9QihL8/edit)

@@ -1,0 +1,1078 @@
+{
+  "schema": 1,
+  "id": "minimax-h3-i2v-upscale",
+  "version": 1,
+  "title": "MiniMax H3 Image to Video (Upscaled)",
+  "api": {
+    "115": {
+      "inputs": {
+        "aspect_ratio": "9:16 (Portrait Widescreen)",
+        "megapixels": 0.7,
+        "multiple": 32
+      },
+      "class_type": "ResolutionSelector",
+      "_meta": {
+        "title": "Resolution Selector",
+        "cnr_id": "comfy-core",
+        "ver": "0.30.1"
+      }
+    },
+    "119": {
+      "inputs": {
+        "frame_rate": 24,
+        "loop_count": 0,
+        "filename_prefix": "AnimateDiff",
+        "format": "video/h264-mp4",
+        "pix_fmt": "yuv420p",
+        "crf": 12,
+        "save_metadata": false,
+        "trim_to_audio": false,
+        "pingpong": false,
+        "save_output": true,
+        "images": [
+          "133",
+          0
+        ],
+        "audio": [
+          "134",
+          0
+        ]
+      },
+      "class_type": "VHS_VideoCombine",
+      "_meta": {
+        "title": "Video Combine 🎥🅥🅗🅢",
+        "cnr_id": "comfyui-videohelpersuite",
+        "aux_id": "Kosinkadink/ComfyUI-VideoHelperSuite",
+        "ver": "4ee72c065db22c9d96c2427954dc69e7b908444b"
+      }
+    },
+    "121": {
+      "inputs": {
+        "vae_name": "minimax_h3_video_vae_fp16.safetensors"
+      },
+      "class_type": "VAELoader",
+      "_meta": {
+        "title": "Load VAE",
+        "cnr_id": "comfy-core",
+        "ver": "0.30.1"
+      }
+    },
+    "122": {
+      "inputs": {
+        "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+      },
+      "class_type": "VAELoader",
+      "_meta": {
+        "title": "Load VAE",
+        "cnr_id": "comfy-core",
+        "ver": "0.30.1"
+      }
+    },
+    "127": {
+      "inputs": {
+        "clip_name": "qwen3vl_32b_minimax_h3_int8_convrot.safetensors",
+        "type": "minimax",
+        "device": "default"
+      },
+      "class_type": "CLIPLoader",
+      "_meta": {
+        "title": "Load CLIP",
+        "cnr_id": "comfy-core",
+        "ver": "0.30.1"
+      }
+    },
+    "130": {
+      "inputs": {
+        "prompt": [
+          "173",
+          0
+        ],
+        "width": [
+          "115",
+          0
+        ],
+        "height": [
+          "115",
+          1
+        ],
+        "length": [
+          "177",
+          1
+        ],
+        "clip": [
+          "137",
+          1
+        ],
+        "vae": [
+          "121",
+          0
+        ],
+        "first_frame": [
+          "182",
+          0
+        ]
+      },
+      "class_type": "MiniMaxH3ImageToVideo",
+      "_meta": {
+        "title": "MiniMax H3 Image to Video",
+        "cnr_id": "comfy-core",
+        "ver": "0.30.1"
+      }
+    },
+    "132": {
+      "inputs": {
+        "value": 5
+      },
+      "class_type": "PrimitiveFloat",
+      "_meta": {
+        "title": "Float (duration)",
+        "cnr_id": "comfy-core",
+        "ver": "0.30.1"
+      }
+    },
+    "133": {
+      "inputs": {
+        "samples": [
+          "153",
+          0
+        ],
+        "vae": [
+          "121",
+          0
+        ]
+      },
+      "class_type": "VAEDecode",
+      "_meta": {
+        "title": "VAE Decode",
+        "cnr_id": "comfy-core",
+        "ver": "0.30.1"
+      }
+    },
+    "134": {
+      "inputs": {
+        "samples": [
+          "153",
+          0
+        ],
+        "vae": [
+          "122",
+          0
+        ]
+      },
+      "class_type": "VAEDecodeAudio",
+      "_meta": {
+        "title": "VAE Decode Audio",
+        "cnr_id": "comfy-core",
+        "ver": "0.30.1"
+      }
+    },
+    "135": {
+      "inputs": {
+        "unet_name": "minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+        "weight_dtype": "default"
+      },
+      "class_type": "UNETLoader",
+      "_meta": {
+        "title": "Load Diffusion Model",
+        "cnr_id": "comfy-core",
+        "ver": "0.30.1"
+      }
+    },
+    "137": {
+      "inputs": {
+        "PowerLoraLoaderHeaderWidget": {
+          "type": "PowerLoraLoaderHeaderWidget"
+        },
+        "lora_1": {
+          "on": false,
+          "lora": "Your_Character_LoRA_Here.safetensors",
+          "strength": 1
+        },
+        "➕ Add Lora": "",
+        "model": [
+          "141",
+          0
+        ],
+        "clip": [
+          "127",
+          0
+        ]
+      },
+      "class_type": "Power Lora Loader (rgthree)",
+      "_meta": {
+        "title": "Power Lora Loader (rgthree)",
+        "cnr_id": "rgthree-comfy",
+        "aux_id": "rgthree/rgthree-comfy",
+        "ver": "6b76ee6f2c5a007710b5a16f97c94330d6ecc871"
+      }
+    },
+    "141": {
+      "inputs": {
+        "max_resolution": 1024,
+        "jpeg_quality": 92,
+        "suppress_default_preview": true,
+        "preview_frames": [
+          "177",
+          1
+        ],
+        "preview_fps": 5,
+        "tiny_vae": "taeh3.safetensors",
+        "model": [
+          "135",
+          0
+        ]
+      },
+      "class_type": "ModelPreviewOverrideKJ",
+      "_meta": {
+        "title": "Model Preview Override",
+        "cnr_id": "comfyui-kjnodes",
+        "aux_id": "kijai/ComfyUI-KJNodes",
+        "ver": "1289b52fbb6d64a339a4047b9ea74cf7758ccf1e"
+      }
+    },
+    "149": {
+      "inputs": {
+        "model": [
+          "226",
+          0
+        ],
+        "conditioning": [
+          "130",
+          0
+        ]
+      },
+      "class_type": "BasicGuider",
+      "_meta": {
+        "title": "Basic Guider",
+        "cnr_id": "comfy-core",
+        "ver": "0.30.1"
+      }
+    },
+    "150": {
+      "inputs": {
+        "sampler_name": "euler"
+      },
+      "class_type": "KSamplerSelect",
+      "_meta": {
+        "title": "KSamplerSelect",
+        "cnr_id": "comfy-core",
+        "ver": "0.30.1"
+      }
+    },
+    "153": {
+      "inputs": {
+        "noise": [
+          "154",
+          0
+        ],
+        "guider": [
+          "149",
+          0
+        ],
+        "sampler": [
+          "150",
+          0
+        ],
+        "sigmas": [
+          "184",
+          0
+        ],
+        "latent_image": [
+          "130",
+          1
+        ]
+      },
+      "class_type": "SamplerCustomAdvanced",
+      "_meta": {
+        "title": "SamplerCustomAdvanced",
+        "cnr_id": "comfy-core",
+        "ver": "0.30.1"
+      }
+    },
+    "154": {
+      "inputs": {
+        "noise_seed": 664056573964655
+      },
+      "class_type": "RandomNoise",
+      "_meta": {
+        "title": "RandomNoise",
+        "cnr_id": "comfy-core",
+        "ver": "0.30.1"
+      }
+    },
+    "158": {
+      "inputs": {
+        "lora_name": "pika_h3_flex_turbo_8step_hd_fl2va.safetensors",
+        "strength_model": 1,
+        "model": [
+          "137",
+          0
+        ]
+      },
+      "class_type": "LoraLoaderModelOnly",
+      "_meta": {
+        "title": "Turbo LoRA (Always On, Don't Touch)",
+        "cnr_id": "comfy-core",
+        "ver": "0.30.1"
+      }
+    },
+    "173": {
+      "inputs": {
+        "value": "prompt"
+      },
+      "class_type": "PrimitiveStringMultiline",
+      "_meta": {
+        "title": "Your Prompt Here",
+        "cnr_id": "comfy-core",
+        "ver": "0.30.1"
+      }
+    },
+    "177": {
+      "inputs": {
+        "expression": "max(5, round(a * 24)) + (5 - (max(5, round(a * 24)) % 17)) % 17",
+        "values.a": [
+          "132",
+          0
+        ]
+      },
+      "class_type": "ComfyMathExpression",
+      "_meta": {
+        "title": "Math Expression",
+        "cnr_id": "comfy-core",
+        "ver": "0.30.1"
+      }
+    },
+    "182": {
+      "inputs": {
+        "image": "your_input_image.png"
+      },
+      "class_type": "LoadImage",
+      "_meta": {
+        "title": "Load Image",
+        "cnr_id": "comfy-core",
+        "ver": "0.30.1"
+      }
+    },
+    "184": {
+      "inputs": {
+        "scheduler": "simple",
+        "steps": 8,
+        "denoise": 1,
+        "model": [
+          "226",
+          0
+        ]
+      },
+      "class_type": "BasicScheduler",
+      "_meta": {
+        "title": "BasicScheduler",
+        "cnr_id": "comfy-core",
+        "ver": "0.34.0"
+      }
+    },
+    "220": {
+      "inputs": {
+        "frame_rate": 48,
+        "loop_count": 0,
+        "filename_prefix": "Upscaled",
+        "format": "video/h264-mp4",
+        "pix_fmt": "yuv420p",
+        "crf": 12,
+        "save_metadata": false,
+        "trim_to_audio": false,
+        "pingpong": false,
+        "save_output": true,
+        "images": [
+          "255:254",
+          0
+        ],
+        "audio": [
+          "134",
+          0
+        ]
+      },
+      "class_type": "VHS_VideoCombine",
+      "_meta": {
+        "title": "UpscaledVideo",
+        "cnr_id": "comfyui-videohelpersuite",
+        "aux_id": "Kosinkadink/ComfyUI-VideoHelperSuite",
+        "ver": "4ee72c065db22c9d96c2427954dc69e7b908444b"
+      }
+    },
+    "226": {
+      "inputs": {
+        "shift_video": 12,
+        "shift_audio": 3,
+        "model": [
+          "158",
+          0
+        ]
+      },
+      "class_type": "MiniMaxH3SigmaShift",
+      "_meta": {
+        "title": "ModelSamplingMiniMaxH3",
+        "cnr_id": "comfy-core",
+        "ver": "0.45.0"
+      }
+    },
+    "227": {
+      "inputs": {
+        "unet_name": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+        "weight_dtype": "default"
+      },
+      "class_type": "UNETLoader",
+      "_meta": {
+        "title": "Ref2VA Model (Upscaling)",
+        "cnr_id": "comfy-core",
+        "ver": "0.45.0"
+      }
+    },
+    "228": {
+      "inputs": {
+        "PowerLoraLoaderHeaderWidget": {
+          "type": "PowerLoraLoaderHeaderWidget"
+        },
+        "lora_1": {
+          "on": false,
+          "lora": "Your_Character_LoRA_Here.safetensors",
+          "strength": 1
+        },
+        "➕ Add Lora": "",
+        "model": [
+          "227",
+          0
+        ]
+      },
+      "class_type": "Power Lora Loader (rgthree)",
+      "_meta": {
+        "title": "Upscaling LoRAs (Ref2VA)",
+        "cnr_id": "rgthree-comfy",
+        "ver": "bc48c6aaeca87bedbc14245d89f9bc6be37a630e"
+      }
+    },
+    "252:229": {
+      "inputs": {
+        "value": 1440
+      },
+      "class_type": "PrimitiveInt",
+      "_meta": {
+        "title": "Refine short edge (1440 = 2K, 1088 = 1080p)",
+        "cnr_id": "comfy-core",
+        "ver": "0.45.0"
+      }
+    },
+    "252:230": {
+      "inputs": {
+        "expression": "round(a * c / min(a, b) / 32) * 32",
+        "values.a": [
+          "115",
+          0
+        ],
+        "values.b": [
+          "115",
+          1
+        ],
+        "values.c": [
+          "252:229",
+          0
+        ]
+      },
+      "class_type": "ComfyMathExpression",
+      "_meta": {
+        "title": "Refine width",
+        "cnr_id": "comfy-core",
+        "ver": "0.45.0"
+      }
+    },
+    "252:231": {
+      "inputs": {
+        "expression": "round(b * c / min(a, b) / 32) * 32",
+        "values.a": [
+          "115",
+          0
+        ],
+        "values.b": [
+          "115",
+          1
+        ],
+        "values.c": [
+          "252:229",
+          0
+        ]
+      },
+      "class_type": "ComfyMathExpression",
+      "_meta": {
+        "title": "Refine height",
+        "cnr_id": "comfy-core",
+        "ver": "0.45.0"
+      }
+    },
+    "252:232": {
+      "inputs": {
+        "noise_seed": 1766580932
+      },
+      "class_type": "RandomNoise",
+      "_meta": {
+        "title": "Refine seed",
+        "cnr_id": "comfy-core",
+        "ver": "0.45.0"
+      }
+    },
+    "252:233": {
+      "inputs": {
+        "expression": "a / 24 + 1",
+        "values.a": [
+          "177",
+          1
+        ]
+      },
+      "class_type": "ComfyMathExpression",
+      "_meta": {
+        "title": "Silence length (1 s spare, trimmed to fit)",
+        "cnr_id": "comfy-core",
+        "ver": "0.45.0"
+      }
+    },
+    "252:234": {
+      "inputs": {
+        "duration": [
+          "252:233",
+          0
+        ],
+        "sample_rate": 32000,
+        "channels": 2
+      },
+      "class_type": "EmptyAudio",
+      "_meta": {
+        "title": "Empty Audio",
+        "cnr_id": "comfy-core",
+        "ver": "0.45.0"
+      }
+    },
+    "252:235": {
+      "inputs": {
+        "audio": [
+          "252:234",
+          0
+        ],
+        "vae": [
+          "122",
+          0
+        ]
+      },
+      "class_type": "VAEEncodeAudio",
+      "_meta": {
+        "title": "VAE Encode Audio",
+        "cnr_id": "comfy-core",
+        "ver": "0.45.0"
+      }
+    },
+    "252:236": {
+      "inputs": {
+        "samples": [
+          "252:235",
+          0
+        ],
+        "mask": [
+          "252:237",
+          0
+        ]
+      },
+      "class_type": "SetLatentNoiseMask",
+      "_meta": {
+        "title": "Set Latent Noise Mask",
+        "cnr_id": "comfy-core",
+        "ver": "0.45.0"
+      }
+    },
+    "252:237": {
+      "inputs": {
+        "value": 0,
+        "width": 64,
+        "height": 64
+      },
+      "class_type": "SolidMask",
+      "_meta": {
+        "title": "Mask 0 = keep audio fixed",
+        "cnr_id": "comfy-core",
+        "ver": "0.45.0"
+      }
+    },
+    "252:238": {
+      "inputs": {
+        "resize_type": "target dimensions",
+        "resize_type.width": [
+          "252:230",
+          1
+        ],
+        "resize_type.height": [
+          "252:231",
+          1
+        ],
+        "quality": "ULTRA",
+        "strength": 1,
+        "image_encoding": "8-bit RGB",
+        "images": [
+          "133",
+          0
+        ]
+      },
+      "class_type": "RTXVideoSuperResolution",
+      "_meta": {
+        "title": "RTX Super Resolution (draft to 2K)",
+        "cnr_id": "comfyui_nvidia_rtx_nodes",
+        "ver": "38d790ded00650681fa3645362efe28c8560cf40"
+      }
+    },
+    "252:239": {
+      "inputs": {
+        "pixels": [
+          "252:238",
+          0
+        ],
+        "vae": [
+          "121",
+          0
+        ]
+      },
+      "class_type": "VAEEncode",
+      "_meta": {
+        "title": "Encode 2K draft",
+        "cnr_id": "comfy-core",
+        "ver": "0.45.0"
+      }
+    },
+    "252:240": {
+      "inputs": {
+        "video_latent": [
+          "252:239",
+          0
+        ],
+        "audio_latent": [
+          "252:236",
+          0
+        ]
+      },
+      "class_type": "LTXVConcatAVLatent",
+      "_meta": {
+        "title": "2K draft + fixed silence",
+        "cnr_id": "comfy-core",
+        "ver": "0.45.0"
+      }
+    },
+    "252:241": {
+      "inputs": {
+        "lora_name": "pika_h3_flex_turbo_8step_hd_ref2va.safetensors",
+        "strength_model": 1,
+        "model": [
+          "228",
+          0
+        ]
+      },
+      "class_type": "LoraLoaderModelOnly",
+      "_meta": {
+        "title": "Turbo LoRA (Always On, Don't Touch)",
+        "cnr_id": "comfy-core",
+        "ver": "0.45.0"
+      }
+    },
+    "252:242": {
+      "inputs": {
+        "lora_name": "minimax_h3_lms_v1.0_r64.safetensors",
+        "strength_model": 1,
+        "model": [
+          "252:241",
+          0
+        ]
+      },
+      "class_type": "LoraLoaderModelOnly",
+      "_meta": {
+        "title": "Sharp LoRA",
+        "cnr_id": "comfy-core",
+        "ver": "0.45.0"
+      }
+    },
+    "252:243": {
+      "inputs": {
+        "lora_name": "minimax_h3_open_regenerate_2k_ic_comfy_bf16.safetensors",
+        "strength_model": 1,
+        "model": [
+          "252:242",
+          0
+        ]
+      },
+      "class_type": "LoraLoaderModelOnly",
+      "_meta": {
+        "title": "IC LoRA",
+        "cnr_id": "comfy-core",
+        "ver": "0.45.0"
+      }
+    },
+    "252:244": {
+      "inputs": {
+        "shift_video": 12,
+        "shift_audio": 3,
+        "model": [
+          "252:243",
+          0
+        ]
+      },
+      "class_type": "MiniMaxH3SigmaShift",
+      "_meta": {
+        "title": "ModelSamplingMiniMaxH3",
+        "cnr_id": "comfy-core",
+        "ver": "0.45.0"
+      }
+    },
+    "252:245": {
+      "inputs": {
+        "string_a": "Enhance <Video 1> into a high-quality version of the same video. Preserve the scene, objects, camera motion, timing, and composition of every frame. Restore fine details and remove degradation. Do not continue or change the scene.",
+        "string_b": [
+          "173",
+          0
+        ],
+        "delimiter": "\n\nScene description: "
+      },
+      "class_type": "StringConcatenate",
+      "_meta": {
+        "title": "IC prompt (task + your prompt)",
+        "cnr_id": "comfy-core",
+        "ver": "0.45.0"
+      }
+    },
+    "252:246": {
+      "inputs": {
+        "prompt": [
+          "252:245",
+          0
+        ],
+        "width": [
+          "252:230",
+          1
+        ],
+        "height": [
+          "252:231",
+          1
+        ],
+        "length": [
+          "177",
+          1
+        ],
+        "ref_image_size": "match",
+        "clip": [
+          "127",
+          0
+        ],
+        "vae": [
+          "121",
+          0
+        ],
+        "ref_videos.ref_video_0": [
+          "133",
+          0
+        ]
+      },
+      "class_type": "MiniMaxH3ReferenceToVideo",
+      "_meta": {
+        "title": "Draft = <Video 1>",
+        "cnr_id": "comfy-core",
+        "ver": "0.45.0"
+      }
+    },
+    "252:247": {
+      "inputs": {
+        "model": [
+          "252:244",
+          0
+        ],
+        "conditioning": [
+          "252:246",
+          0
+        ]
+      },
+      "class_type": "BasicGuider",
+      "_meta": {
+        "title": "Basic Guider",
+        "cnr_id": "comfy-core",
+        "ver": "0.45.0"
+      }
+    },
+    "252:248": {
+      "inputs": {
+        "sampler_name": "euler"
+      },
+      "class_type": "KSamplerSelect",
+      "_meta": {
+        "title": "KSamplerSelect",
+        "cnr_id": "comfy-core",
+        "ver": "0.45.0"
+      }
+    },
+    "252:249": {
+      "inputs": {
+        "sigmas": "0.834942, 0.696852, 0.468753, 0.0"
+      },
+      "class_type": "ManualSigmas",
+      "_meta": {
+        "title": "IC sigmas (3 steps)",
+        "cnr_id": "comfy-core",
+        "ver": "0.45.0"
+      }
+    },
+    "252:250": {
+      "inputs": {
+        "noise": [
+          "252:232",
+          0
+        ],
+        "guider": [
+          "252:247",
+          0
+        ],
+        "sampler": [
+          "252:248",
+          0
+        ],
+        "sigmas": [
+          "252:249",
+          0
+        ],
+        "latent_image": [
+          "252:240",
+          0
+        ]
+      },
+      "class_type": "SamplerCustomAdvanced",
+      "_meta": {
+        "title": "IC sampler",
+        "cnr_id": "comfy-core",
+        "ver": "0.45.0"
+      }
+    },
+    "252:251": {
+      "inputs": {
+        "samples": [
+          "252:250",
+          0
+        ],
+        "vae": [
+          "121",
+          0
+        ]
+      },
+      "class_type": "VAEDecode",
+      "_meta": {
+        "title": "Decode 2K video",
+        "cnr_id": "comfy-core",
+        "ver": "0.45.0"
+      }
+    },
+    "255:253": {
+      "inputs": {
+        "resize_type": "scale by multiplier",
+        "resize_type.scale": 1.5,
+        "quality": "ULTRA",
+        "strength": 1,
+        "image_encoding": "8-bit RGB",
+        "images": [
+          "252:251",
+          0
+        ]
+      },
+      "class_type": "RTXVideoSuperResolution",
+      "_meta": {
+        "title": "RTX Super Resolution (1.5x)",
+        "cnr_id": "comfyui_nvidia_rtx_nodes",
+        "ver": "38d790ded00650681fa3645362efe28c8560cf40"
+      }
+    },
+    "255:254": {
+      "inputs": {
+        "generation_type": "frame rate multiplier",
+        "generation_type.multiplier": 2,
+        "mode": "HIGH",
+        "automatic_shot_change_detection": true,
+        "shot_change": false,
+        "image_encoding": "8-bit RGB",
+        "images": [
+          "255:253",
+          0
+        ]
+      },
+      "class_type": "RTXVideoFrameGeneration",
+      "_meta": {
+        "title": "RTX Frame Interpolation (2x)",
+        "cnr_id": "comfyui_nvidia_rtx_nodes",
+        "ver": "38d790ded00650681fa3645362efe28c8560cf40"
+      }
+    }
+  },
+  "inputs": [
+    {
+      "name": "prompt",
+      "kind": "text",
+      "node": "173",
+      "input": "value",
+      "min": 1,
+      "max": 1
+    },
+    {
+      "name": "image",
+      "kind": "image",
+      "node": "182",
+      "input": "image",
+      "min": 1,
+      "max": 1,
+      "mention": "<Picture 1>"
+    }
+  ],
+  "controls": [
+    {
+      "name": "resolution",
+      "type": "select",
+      "label": "Resolution",
+      "node": "115",
+      "input": "megapixels",
+      "options": [
+        "0.4 MP",
+        "0.5 MP",
+        "0.6 MP",
+        "0.7 MP",
+        "0.8 MP",
+        "0.9 MP",
+        "1 MP",
+        "1.1 MP",
+        "1.2 MP",
+        "1.3 MP",
+        "1.4 MP",
+        "1.5 MP"
+      ],
+      "values": [
+        0.4,
+        0.5,
+        0.6,
+        0.7,
+        0.8,
+        0.9,
+        1.0,
+        1.1,
+        1.2,
+        1.3,
+        1.4,
+        1.5
+      ],
+      "default": "0.7 MP"
+    },
+    {
+      "name": "aspect_ratio",
+      "type": "select",
+      "label": "Aspect ratio",
+      "node": "115",
+      "input": "aspect_ratio",
+      "options": [
+        "1:1 (Square)",
+        "2:3 (Portrait Photo)",
+        "3:2 (Photo)",
+        "3:4 (Portrait Standard)",
+        "4:3 (Standard)",
+        "9:16 (Portrait Widescreen)",
+        "16:9 (Widescreen)",
+        "21:9 (Ultrawide)"
+      ],
+      "default": "9:16 (Portrait Widescreen)"
+    },
+    {
+      "name": "duration",
+      "type": "integer",
+      "label": "Duration",
+      "unit": "s",
+      "node": "132",
+      "input": "value",
+      "min": 1,
+      "max": 15,
+      "default": 5
+    },
+    {
+      "name": "seed",
+      "type": "seed",
+      "label": "Seed",
+      "node": "154",
+      "input": "noise_seed",
+      "min": 0,
+      "max": 9007199254740991
+    }
+  ],
+  "output": {
+    "kind": "video",
+    "node": "220"
+  },
+  "stages": {
+    "119": "Saving the draft",
+    "127": "Loading models",
+    "130": "Preparing",
+    "133": "Decoding video",
+    "134": "Decoding audio",
+    "135": "Loading models",
+    "153": "Sampling",
+    "220": "Saving video",
+    "227": "Loading models",
+    "252:238": "Upscaling",
+    "252:246": "Preparing the upscale",
+    "252:250": "Refining",
+    "252:251": "Decoding the upscaled video",
+    "255:253": "Finishing",
+    "255:254": "Adding frames"
+  },
+  "models": [
+    {
+      "folder": "vae",
+      "name": "minimax_h3_video_vae_fp16.safetensors"
+    },
+    {
+      "folder": "vae",
+      "name": "minimax_h3_audio_vae_fp32.safetensors"
+    },
+    {
+      "folder": "text_encoders",
+      "name": "qwen3vl_32b_minimax_h3_int8_convrot.safetensors"
+    },
+    {
+      "folder": "diffusion_models",
+      "name": "minimax_h3_fl2va_pruned_int8_convrot.safetensors"
+    },
+    {
+      "folder": "vae_approx",
+      "name": "taeh3.safetensors"
+    },
+    {
+      "folder": "loras",
+      "name": "pika_h3_flex_turbo_8step_hd_fl2va.safetensors"
+    },
+    {
+      "folder": "diffusion_models",
+      "name": "minimax_h3_ref2va_pruned_int8_convrot.safetensors"
+    },
+    {
+      "folder": "loras",
+      "name": "pika_h3_flex_turbo_8step_hd_ref2va.safetensors"
+    },
+    {
+      "folder": "loras",
+      "name": "minimax_h3_lms_v1.0_r64.safetensors"
+    },
+    {
+      "folder": "loras",
+      "name": "minimax_h3_open_regenerate_2k_ic_comfy_bf16.safetensors"
+    }
+  ],
+  "loras": {
+    "node": "137",
+    "max": 8,
+    "strength": {
+      "min": -2,
+      "max": 2,
+      "step": 0.05,
+      "default": 1
+    }
+  }
+}
