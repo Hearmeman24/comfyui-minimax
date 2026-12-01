@@ -39,16 +39,30 @@ BF16_MODELS = {
     "ref2va": "minimax_h3_ref2va_bf16.safetensors",
 }
 
-# The refreshed workflows use the two 8-step 768p v1.1 builds. The 4-step
-# v1.2 build is bundled as a manual dropdown alternative. All three stay
+# Drafts use the Pika 8-step build for their transformer. The latest LightX2V
+# 8-step builds are bundled as manual dropdown alternatives. All four stay
 # explicit in template.json's extra_models contract.
-BUNDLED_LORAS = [
+PIKA_FL2VA = "pika_h3_flex_turbo_8step_hd_fl2va.safetensors"
+PIKA_REF2VA = "pika_h3_flex_turbo_8step_hd_ref2va.safetensors"
+TURBO_LORA_URLS = {
+    name: f"https://huggingface.co/{repo}/resolve/main/{name}"
+    for repo, name in (
+        ("Pika-Labs/Pika-H3-Flex-Turbo-LoRA", PIKA_FL2VA),
+        ("Pika-Labs/Pika-H3-Flex-Turbo-LoRA", PIKA_REF2VA),
+        ("lightx2v/Minimax-h3-Turbo",
+         "minimax_h3_fl2v_turbo_8step_v1.2_768p_comfyui_bf16.safetensors"),
+        ("lightx2v/Minimax-h3-Turbo",
+         "minimax_h3_ref2v_turbo_8step_v1.1_768p_comfyui_bf16.safetensors"),
+    )
+}
+BUNDLED_LORAS = list(TURBO_LORA_URLS)
+TURBO_LORAS = BUNDLED_LORAS
+LMS_LORA = "minimax_h3_lms_v1.0_r64.safetensors"
+IC_LORA = "minimax_h3_open_regenerate_2k_ic_comfy_bf16.safetensors"
+IC_SIGMAS = "0.834942, 0.696852, 0.468753, 0.0"
+REMOVED_TURBO_LORAS = {
     "minimax_h3_fl2v_turbo_4step_v1.2_768p_comfyui_bf16.safetensors",
     "minimax_h3_fl2v_turbo_8step_v1.1_768p_comfyui_bf16.safetensors",
-    "minimax_h3_ref2v_turbo_8step_v1.1_768p_comfyui_bf16.safetensors",
-]
-TURBO_LORAS = BUNDLED_LORAS
-REMOVED_TURBO_LORAS = {
     "minimax_h3_fl2v_lightx2v_turbo_4step_v0.1_comfy.safetensors",
     "minimax_h3_fl2v_turbo_4step_v1.0_768p_comfyui_bf16.safetensors",
     "minimax_h3_fl2v_turbo_8step_v1.0_768p_comfyui_bf16.safetensors",
@@ -83,12 +97,6 @@ SOL_VAE_URL = (
 EXTRA_MODELS = BUNDLED_LORAS + [LATENT_UPSCALER, SOL_VAE]
 FL2VA_INT8 = "minimax_h3_fl2va_pruned_int8_convrot.safetensors"
 REF2VA_INT8 = "minimax_h3_ref2va_pruned_int8_convrot.safetensors"
-FL2VA_TURBO_8STEP = (
-    "minimax_h3_fl2v_turbo_8step_v1.1_768p_comfyui_bf16.safetensors"
-)
-REF2VA_TURBO_8STEP = (
-    "minimax_h3_ref2v_turbo_8step_v1.1_768p_comfyui_bf16.safetensors"
-)
 RES4LYF_NODE = (
     "https://github.com/ClownsharkBatwing/RES4LYF.git|"
     "56e44755d866c87ff9cb4b6608c8e42155db6ecc"
@@ -99,15 +107,15 @@ NVIDIA_VFX_NODE = (
 )
 SOURCE_WORKFLOW_DEFAULTS = {
     "MiniMax - I2V - Auto Prompt.json":
-        (FL2VA_INT8, FL2VA_TURBO_8STEP, 0.8, True),
+        (FL2VA_INT8, PIKA_FL2VA, 1, True),
     "MiniMax - I2V - Custom Prompt.json":
-        (FL2VA_INT8, FL2VA_TURBO_8STEP, 0.8, True),
+        (FL2VA_INT8, PIKA_FL2VA, 1, True),
     "MiniMax - R2V - Auto Prompt.json":
-        (REF2VA_INT8, REF2VA_TURBO_8STEP, 0.85, False),
+        (REF2VA_INT8, PIKA_REF2VA, 1, False),
     "MiniMax - T2V - Auto Prompt.json":
-        (FL2VA_INT8, FL2VA_TURBO_8STEP, 0.8, False),
+        (FL2VA_INT8, PIKA_FL2VA, 1, False),
     "MiniMax - T2V - Custom Prompt.json":
-        (FL2VA_INT8, FL2VA_TURBO_8STEP, 0.8, False),
+        (FL2VA_INT8, PIKA_FL2VA, 1, False),
 }
 UPSCALING_WORKFLOWS = {
     "MiniMax - I2V - Auto Prompt - Upscaling.json",
@@ -260,6 +268,30 @@ def assert_graph_integrity(graph: dict, label: str, root: bool = False) -> None:
         )
 
 
+def assert_nodes_inside_groups(graph: dict, label: str) -> None:
+    """No open node may cross a group's edge. Uses saved sizes, so a node must
+    be saved at least as large as ComfyUI draws it."""
+    title = 30
+    for node in graph.get("nodes") or []:
+        if (node.get("flags") or {}).get("collapsed"):
+            continue
+        size = node["size"]
+        width, height = (size if isinstance(size, list)
+                         else (size["0"], size["1"]))
+        left, top = node["pos"][0], node["pos"][1] - title
+        right, bottom = left + width, node["pos"][1] + height
+        for group in graph.get("groups") or []:
+            x, y, w, h = group["bounding"]
+            apart = (right <= x or left >= x + w
+                     or bottom <= y or top >= y + h)
+            inside = (left >= x and right <= x + w
+                      and top >= y and bottom <= y + h)
+            assert apart or inside, (
+                f"{label}: {node.get('title') or node['type']} crosses the "
+                f"edge of {group['title']}"
+            )
+
+
 def assert_source_workflows(registry: dict) -> None:
     workflow_root = REPO / "workflows" / "MiniMax H3"
     workflow_files = sorted(workflow_root.rglob("*.json"))
@@ -289,56 +321,99 @@ def assert_source_workflows(registry: dict) -> None:
     for name in sorted(UPSCALING_WORKFLOWS):
         doc = load_json(workflow_root / "Upscaling" / name,
                         "upscaling workflow")
-        groups = [doc.get("nodes", [])] + [
-            subgraph.get("nodes", [])
-            for subgraph in doc.get("definitions", {}).get("subgraphs", [])
-        ]
-        nodes = [node for group in groups for node in group]
-        upscalers = [
-            node for node in nodes
-            if node.get("type") == "MinimaxH3LatentUpscaler3D"
-        ]
-        assert len(upscalers) == 1, (
-            f"{name}: expected one MinimaxH3LatentUpscaler3D node"
+        names = [sg["name"] for sg in doc["definitions"]["subgraphs"]]
+        assert names.count("IC Upscale") == names.count("RTX Finish") == 1, (
+            f"{name}: expected the IC Upscale and RTX Finish subgraphs: {names}"
         )
-        upscaler = upscalers[0]
-        assert upscaler.get("widgets_values") == [
-            LATENT_UPSCALER, "scale by multiplier", 2, 32, False, False,
-            "cuda", "fp16",
-        ], f"{name}: latent upscaler settings drifted"
-        assert upscaler.get("widgets_values_named") == {
-            "model_name": LATENT_UPSCALER,
-            "mode": "scale by multiplier",
-            "mode.scale": 2,
-            "align": 32,
-            "enable_temporal_chunking": False,
-            "force_unload": False,
-            "device": "cuda",
-            "precision": "fp16",
-        }, f"{name}: named latent upscaler settings drifted"
+        inner = {
+            sg["name"]: {node["type"]: node for node in sg["nodes"]
+                         if node["type"] != "LoraLoaderModelOnly"}
+            for sg in doc["definitions"]["subgraphs"]
+        }
+        ic_nodes = next(sg["nodes"] for sg in doc["definitions"]["subgraphs"]
+                        if sg["name"] == "IC Upscale")
+        ic_loras = [node["widgets_values"] for node in ic_nodes
+                    if node["type"] == "LoraLoaderModelOnly"]
+        assert [lora for lora, _ in ic_loras][1:] == [LMS_LORA, IC_LORA] and (
+            ic_loras[0][0] == PIKA_REF2VA
+        ) and all(strength == 1 for _, strength in ic_loras), (
+            f"{name}: IC LoRA chain drifted: {ic_loras}"
+        )
+        ic = inner["IC Upscale"]
+        assert ic["ManualSigmas"]["widgets_values"] == [IC_SIGMAS], name
+        assert ic["KSamplerSelect"]["widgets_values"] == ["euler"], name
+        assert ic["MiniMaxH3SigmaShift"]["widgets_values"] == [12, 3], name
+        # IC starts from the draft, enlarged by RTX and encoded by the VAE.
+        # There is no latent upscaler anywhere in the workflow.
+        assert ic["RTXVideoSuperResolution"]["widgets_values"][0] == (
+            "target dimensions") and "VAEEncode" in ic, name
+        assert "LatentUpscale" not in json.dumps(doc) and (
+            LATENT_UPSCALER not in json.dumps(doc)
+        ), f"{name}: IC and RTX replace the latent upscaler"
+        rtx = inner["RTX Finish"]
+        assert rtx["RTXVideoSuperResolution"]["widgets_values"] == [
+            "scale by multiplier", 1.5, "ULTRA", 1, "8-bit RGB"], name
+        assert rtx["RTXVideoFrameGeneration"]["widgets_values"] == [
+            "frame rate multiplier", 2, "HIGH", True, False, "8-bit RGB"], name
+        final = next(node for node in doc["nodes"]
+                     if node.get("title") == "UpscaledVideo")
+        assert final["widgets_values"]["frame_rate"] == 48, name
 
+        # Users never open a subgraph: their LoRA loaders stay on the page.
         power_lora_nodes = [
-            node for node in nodes
+            node for node in doc["nodes"]
             if node.get("type") == "Power Lora Loader (rgthree)"
         ]
-        assert len(power_lora_nodes) == 1, (
-            f"{name}: expected one character LoRA placeholder"
+        # T2V and I2V refine on a separate Ref2VA model with its own loader.
+        expected_loaders = 1 if "R2V" in name else 2
+        assert len(power_lora_nodes) == expected_loaders, (
+            f"{name}: expected {expected_loaders} character LoRA placeholders"
         )
-        power_lora = power_lora_nodes[0]
-        lora_widget = power_lora["widgets_values"][2]
-        named_lora_widget = power_lora["widgets_values_named"]["lora_1"]
         expected_lora_widget = {
             "on": False,
             "lora": CHARACTER_LORA_PLACEHOLDER,
             "strength": 1,
             "strengthTwo": None,
         }
-        assert lora_widget == expected_lora_widget, (
-            f"{name}: character LoRA widget is not the safe placeholder"
+        for power_lora in power_lora_nodes:
+            assert power_lora["widgets_values"][2] == expected_lora_widget, (
+                f"{name}: character LoRA widget is not the safe placeholder"
+            )
+            assert power_lora["widgets_values_named"]["lora_1"] == (
+                expected_lora_widget
+            ), f"{name}: named character LoRA widget is not the safe placeholder"
+
+    video_workflows = {name: PIKA_REF2VA if "R2V" in name else PIKA_FL2VA
+                       for name in SOURCE_WORKFLOW_DEFAULTS}
+    video_workflows |= {
+        f"Upscaling/{name}": PIKA_REF2VA if "R2V" in name else PIKA_FL2VA
+        for name in UPSCALING_WORKFLOWS
+    }
+    for name, pika in video_workflows.items():
+        doc = load_json(workflow_root / name, "draft settings")
+        nodes = {}
+        for node in doc["nodes"]:
+            nodes.setdefault(node["type"], []).append(node)
+        assert "ExtendIntermediateSigmas" not in nodes, name
+        for graph in [doc] + doc.get("definitions", {}).get("subgraphs", []):
+            assert_nodes_inside_groups(graph, name)
+        assert not any(
+            node["type"] == "Power Lora Loader (rgthree)"
+            for sg in doc.get("definitions", {}).get("subgraphs", [])
+            for node in sg["nodes"]
+        ), f"{name}: user LoRA loaders must stay on the front page"
+        assert all(not node["widgets_values"]["videopreview"]["params"]
+                   for node in nodes["VHS_VideoCombine"]), (
+            f"{name}: stale video preview remains"
         )
-        assert named_lora_widget == expected_lora_widget, (
-            f"{name}: named character LoRA widget is not the safe placeholder"
-        )
+        for node_type, values in (
+            ("LoraLoaderModelOnly", [pika, 1]),
+            ("KSamplerSelect", ["euler"]),
+            ("BasicScheduler", ["simple", 8, 1]),
+            ("MiniMaxH3SigmaShift", [12, 3]),
+        ):
+            assert [node["widgets_values"] for node in nodes[node_type]] == [
+                values], f"{name}: {node_type} drifted from {values}"
 
     for name, defaults in SOURCE_WORKFLOW_DEFAULTS.items():
         diffusion, lora, strength, has_input_image = defaults
@@ -390,8 +465,8 @@ def assert_source_workflows(registry: dict) -> None:
             ], f"{name}: stale local image default remains"
 
     print("✅ all fifteen workflow graphs have internally consistent links")
-    print("✅ five refreshed workflows use the int8 defaults and 8-step Turbo")
-    print("✅ five upscaling workflows use the pinned 2x latent upscaler")
+    print("✅ ten video workflows draft with Pika, Euler/Simple, 8 steps, shift 12/3")
+    print("✅ five upscaling workflows use the IC Upscale and RTX Finish chain")
 
 
 def main() -> int:
@@ -472,11 +547,13 @@ def main() -> int:
         assert registry[b]["subdir"] == "loras", (
             f"{b}: subdir is {registry[b]['subdir']}, expected loras"
         )
-    for b in BUNDLED_LORAS:
-        assert registry[b]["url"] == (
-            "https://huggingface.co/lightx2v/Minimax-h3-Turbo/resolve/main/"
-            f"{b}"
-        ), f"{b}: unexpected LightX2V URL {registry[b]['url']}"
+    for b, url in TURBO_LORA_URLS.items():
+        assert registry[b]["url"] == url, (
+            f"{b}: unexpected turbo LoRA URL {registry[b]['url']}"
+        )
+    assert {b for b in registry if "turbo" in b} == set(TURBO_LORA_URLS), (
+        "registry must carry only the Pika and latest LightX2V turbo LoRAs"
+    )
     flag = template["flags"]["download_minimax_h3"]
     removed_from_registry = REMOVED_TURBO_LORAS & set(registry)
     assert not removed_from_registry, (
@@ -675,9 +752,8 @@ def main() -> int:
             )
             for workflow in (dst / "MiniMax H3" / "Upscaling").glob("*.json"):
                 content = workflow.read_text()
-                assert LATENT_UPSCALER in content, f"{workflow.name}: new weight missing"
-                assert "minimax_h3_latent_upscaler_3d_fp16.safetensors" not in content, (
-                    f"{workflow.name}: retired upscaler filename survived provisioning"
+                assert "latent_upscaler" not in content, (
+                    f"{workflow.name}: latent upscaler survived provisioning"
                 )
             if warning:
                 assert warning in proc.stdout, (

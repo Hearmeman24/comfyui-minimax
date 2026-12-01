@@ -8,8 +8,9 @@
         "MiniMax H3"
       ],
       "extra_models": [
-        "minimax_h3_fl2v_turbo_4step_v1.2_768p_comfyui_bf16.safetensors",
-        "minimax_h3_fl2v_turbo_8step_v1.1_768p_comfyui_bf16.safetensors",
+        "pika_h3_flex_turbo_8step_hd_fl2va.safetensors",
+        "pika_h3_flex_turbo_8step_hd_ref2va.safetensors",
+        "minimax_h3_fl2v_turbo_8step_v1.2_768p_comfyui_bf16.safetensors",
         "minimax_h3_ref2v_turbo_8step_v1.1_768p_comfyui_bf16.safetensors",
         "minimax_h3_latent_upscaler_3d_conv_v1_fp16.safetensors",
         "minimax_h3_sol_vae_int8_convrot.safetensors"
