@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "sets": [
+    {
+      "folder": "MiniMax H3",
+      "label": "MiniMax H3",
+      "description": "Text-to-video and image-to-video with Auto Prompt or custom prompts, reference-to-video with Auto Prompt, and a RefMod graph."
+    },
+    {
+      "folder": "MiniMax H3/RefMod Studio",
+      "label": "RefMod Studio",
+      "description": "Save a character, video clip or voice as a RefMod to reuse in your videos."
+    },
+    {
+      "folder": "MiniMax H3/Upscaling",
+      "label": "Latent upscaling",
+      "description": "Upscaled versions of the image-to-video, text-to-video and reference-to-video graphs."
+    },
+    {
+      "folder": "MiniMax H3 Image",
+      "label": "MiniMax H3 Image",
+      "description": "Text-to-image generation and image editing."
+    },
+    {
+      "folder": "P-H3 Image",
+      "label": "P-H3 Image",
+      "description": "Text-to-image generation and image editing with a reference image."
+    }
+  ],
+  "environment": {
+    "download_minimax_h3": {
+      "description": "MiniMax H3 is already enabled. Leave this value unchanged to download its models and workflows.",
+      "defaultValue": "true"
+    },
+    "minimax_quant": {
+      "description": "Choose int8, fp8 or nvfp4; use false for full bf16. Leave int8 unchanged unless you need another precision. Full bf16 needs more storage."
+    },
+    "download_minimax_image": {
+      "label": "MiniMax H3 Image",
+      "description": "Change to true to download MiniMax H3 Image and install its two image workflows."
+    },
+    "download_p_h3_image": {
+      "label": "P-H3 Image",
+      "description": "Change to true to download P-H3 Image and install its two image workflows."
+    }
+  },
+  "hidden": [
+    "download_viggle_animate"
+  ],
+  "extraEnvironment": [
+    {
+      "title": "CivitAI downloads",
+      "variables": [
+        {
+          "name": "CIVITAI_TOKEN",
+          "defaultValue": "empty",
+          "description": "Your CivitAI API token. Add it if you want to download your own LoRAs or checkpoints."
+        },
+        {
+          "name": "CIVITAI_LORAS",
+          "defaultValue": "empty",
+          "description": "Comma-separated LoRA model-version IDs to download into models/loras. Replace any replace_with_ids placeholder with your IDs."
+        },
+        {
+          "name": "CIVITAI_CHECKPOINTS",
+          "defaultValue": "empty",
+          "description": "Comma-separated checkpoint model-version IDs to download into models/checkpoints. Leave empty if you do not need any."
+        }
+      ]
+    },
+    {
+      "title": "Optional access",
+      "variables": [
+        {
+          "name": "LLM_KEY",
+          "defaultValue": "empty",
+          "description": "Your OpenRouter API key for Auto Prompt workflows. Manual-prompt workflows do not need it."
+        },
+        {
+          "name": "HF_TOKEN",
+          "defaultValue": "empty",
+          "description": "Optional Hugging Face read token for authenticated model downloads."
+        }
+      ]
+    }
+  ]
+}
