@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Exercise optional P-H3 Image manifests through the real runtime, offline."""
 import json
+import re
 import os
 from pathlib import Path
 import subprocess
@@ -73,10 +74,14 @@ class PH3Provisioning(unittest.TestCase):
                              for group in template.get('swap_groups', [])))
 
     def test_base_image_is_inherited(self):
-        expected_base = 'hearmeman/comfyui-base:cu130-comfy0.45.0-989d93d0-torch2.11.0'
         pins = json.loads((REPO / 'pins.json').read_text())
         dockerfile = (REPO / 'Dockerfile').read_text()
-        self.assertEqual(pins['base_image'], expected_base)
+        expected_base = pins['base_image']
+        # P-H3 Image needs MiniMaxH3ImageConditioning, first shipped in ComfyUI v0.45.0.
+        match = re.fullmatch(r'hearmeman/comfyui-base:cu130-comfy(\d+)\.(\d+)\.(\d+)-[0-9a-f]{8}-torch[\d.]+',
+                             expected_base)
+        self.assertIsNotNone(match, expected_base)
+        self.assertGreaterEqual(tuple(map(int, match.groups())), (0, 45, 0))
         self.assertIn(f'ARG BASE_IMAGE={expected_base}\nFROM ${{BASE_IMAGE}}', dockerfile)
         self.assertNotIn('COMFYUI_REF', dockerfile)
         self.assertNotIn('git -C /ComfyUI checkout', dockerfile)
