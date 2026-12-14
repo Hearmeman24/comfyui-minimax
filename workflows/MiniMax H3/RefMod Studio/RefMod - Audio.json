@@ -155,10 +155,10 @@
       "title": "YOUR SAVED FILE",
       "properties": {},
       "widgets_values": [
-        "/workspace/ComfyUI/models/refmods/audio/\n\nFilename comes from the Create node's name.\nKeep filename_prefix blank to avoid doubling names.\nSame name + folder replaces the previous file.\nUse _v1, _v2, etc. to keep separate versions."
+        "ComfyUI/models/refmods/audio/\n\nFilename comes from the Create node's name.\nKeep filename_prefix blank to avoid doubling names.\nSame name + folder replaces the previous file.\nUse _v1, _v2, etc. to keep separate versions."
       ],
       "widgets_values_named": {
-        "text": "/workspace/ComfyUI/models/refmods/audio/\n\nFilename comes from the Create node's name.\nKeep filename_prefix blank to avoid doubling names.\nSame name + folder replaces the previous file.\nUse _v1, _v2, etc. to keep separate versions."
+        "text": "ComfyUI/models/refmods/audio/\n\nFilename comes from the Create node's name.\nKeep filename_prefix blank to avoid doubling names.\nSame name + folder replaces the previous file.\nUse _v1, _v2, etc. to keep separate versions."
       },
       "color": "#29333c",
       "bgcolor": "#1e272f"
