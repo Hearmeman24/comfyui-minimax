@@ -26,7 +26,7 @@
   },
   "minimax-h3-r2v-upscale": {
     "workflow": "workflows/MiniMax H3/Upscaling/MiniMax - R2V - Auto Prompt - Upscaling.json",
-    "ui_graph": "b1fd41f79c2896a1360606bade952386ebd4d49b98e14946fc9d00c7b6f33feb",
-    "api": "2086567b9ee1a5a7161cf26422e9c52518f7a2c009818960bb018b83b1e12cc4"
+    "ui_graph": "ae18d502f0325b6613939fdd3d8ae64364eb0b73d9b9d5f8602247a764849a86",
+    "api": "7d6082ea037843c6e73f47487233088657d368c43c4a511af193c883570b8f6d"
   }
 }
