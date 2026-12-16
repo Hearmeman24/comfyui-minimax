@@ -4,9 +4,9 @@ Created by HearmemanAI. Something not working, or a question about a workflow? A
 help-and-support on [my Discord](https://discord.gg/ZVWVhT43GW). That is the only place I do
 support, and it is also where new releases are announced.
 
-For full workflow descriptions and required models, refer to the [MiniMax H3 RunPod template page](https://hearmemanai.com/runpod-templates/minimax-h3/) on
-hearmemanai.com. Direct links to every workflow are under
-[Workflows on hearmemanai.com](#workflows-on-hearmemanaicom) below.
+The [MiniMax H3 RunPod template page](https://hearmemanai.com/runpod-templates/minimax-h3/) on
+hearmemanai.com describes every workflow set. Each workflow's own page, with the models it needs,
+is linked under [Workflows on hearmemanai.com](#workflows-on-hearmemanaicom) below.
 
 MiniMax-H3 generates the picture and a 32 kHz stereo soundtrack in one pass. Dialogue, room tone,
 footsteps and score come out of the same generation, so there is no separate TTS or lip-sync step.
@@ -103,7 +103,8 @@ commercially.
 
 ## Workflows on hearmemanai.com
 
-Each workflow has its own page on hearmemanai.com with a preview, recommended settings and the models it needs.
+Each workflow has its own page on hearmemanai.com with setup steps, the workflow download and the
+models it needs.
 
 **MiniMax H3 video**
 
@@ -130,7 +131,7 @@ Each workflow has its own page on hearmemanai.com with a preview, recommended se
 - [MiniMax H3 Image text to image](https://hearmemanai.com/comfyui-workflows/minimax-h3-image-text-to-image/)
 - [MiniMax H3 Image editing](https://hearmemanai.com/comfyui-workflows/minimax-h3-image-editing/)
 
-**P-H3 Image**
+**P-H3 Image** (set `download_p_h3_image` to true to install these two)
 
 - [P-H3 Image text to image](https://hearmemanai.com/comfyui-workflows/p-h3-image-text-to-image/)
 - [P-H3 Image editing with reference](https://hearmemanai.com/comfyui-workflows/p-h3-image-editing/)
