@@ -4,6 +4,10 @@ Created by HearmemanAI. Something not working, or a question about a workflow? A
 help-and-support on [my Discord](https://discord.gg/ZVWVhT43GW). That is the only place I do
 support, and it is also where new releases are announced.
 
+The [MiniMax H3 RunPod template page](https://hearmemanai.com/runpod-templates/minimax-h3/) on
+hearmemanai.com describes every workflow set. Each workflow's own page, with the models it needs,
+is linked under [Workflows on hearmemanai.com](#workflows-on-hearmemanaicom) below.
+
 MiniMax-H3 generates the picture and a 32 kHz stereo soundtrack in one pass. Dialogue, room tone,
 footsteps and score come out of the same generation, so there is no separate TTS or lip-sync step.
 Clips are 768p, 4 to 15 seconds, at 24 fps.
@@ -97,6 +101,41 @@ from MiniMax first. Read the
 [license](https://huggingface.co/MiniMaxAI/MiniMax-H3-Image/blob/main/LICENSE) before you use it
 commercially.
 
+## Workflows on hearmemanai.com
+
+Each workflow has its own page on hearmemanai.com with setup steps, the workflow download and the
+models it needs.
+
+**MiniMax H3 video**
+
+- [MiniMax H3 image to video · Auto Prompt](https://hearmemanai.com/comfyui-workflows/minimax-h3-image-to-video-auto-prompt/)
+- [MiniMax H3 image to video](https://hearmemanai.com/comfyui-workflows/minimax-h3-image-to-video/)
+- [MiniMax H3 reference to video · Auto Prompt](https://hearmemanai.com/comfyui-workflows/minimax-h3-reference-to-video-auto-prompt/)
+- [MiniMax H3 text to video · Auto Prompt](https://hearmemanai.com/comfyui-workflows/minimax-h3-text-to-video-auto-prompt/)
+- [MiniMax H3 text to video](https://hearmemanai.com/comfyui-workflows/minimax-h3-text-to-video/)
+- [MiniMax H3 image to video · Auto Prompt + upscale](https://hearmemanai.com/comfyui-workflows/minimax-h3-image-to-video-auto-prompt-upscale/)
+- [MiniMax H3 image to video + upscale](https://hearmemanai.com/comfyui-workflows/minimax-h3-image-to-video-upscale/)
+- [MiniMax H3 reference to video · Auto Prompt + upscale](https://hearmemanai.com/comfyui-workflows/minimax-h3-reference-to-video-auto-prompt-upscale/)
+- [MiniMax H3 text to video · Auto Prompt + upscale](https://hearmemanai.com/comfyui-workflows/minimax-h3-text-to-video-auto-prompt-upscale/)
+- [MiniMax H3 text to video + upscale](https://hearmemanai.com/comfyui-workflows/minimax-h3-text-to-video-upscale/)
+
+**MiniMax H3 RefMod and reference packs**
+
+- [MiniMax H3 RefMod](https://hearmemanai.com/comfyui-workflows/minimax-h3-refmod/)
+- [MiniMax H3 audio reference pack](https://hearmemanai.com/comfyui-workflows/minimax-h3-refmod-audio-pack/)
+- [MiniMax H3 image reference pack](https://hearmemanai.com/comfyui-workflows/minimax-h3-refmod-image-pack/)
+- [MiniMax H3 video reference pack](https://hearmemanai.com/comfyui-workflows/minimax-h3-refmod-video-pack/)
+
+**MiniMax H3 Image**
+
+- [MiniMax H3 Image text to image](https://hearmemanai.com/comfyui-workflows/minimax-h3-image-text-to-image/)
+- [MiniMax H3 Image editing](https://hearmemanai.com/comfyui-workflows/minimax-h3-image-editing/)
+
+**P-H3 Image** (set `download_p_h3_image` to true to install these two)
+
+- [P-H3 Image text to image](https://hearmemanai.com/comfyui-workflows/p-h3-image-text-to-image/)
+- [P-H3 Image editing with reference](https://hearmemanai.com/comfyui-workflows/p-h3-image-editing/)
+
 ## Once it is up
 
 Click Connect, then open port 8188 for ComfyUI or port 8888 for JupyterLab. The boot log is at
@@ -114,3 +153,5 @@ Studio runs the versions built into the template, not edits you make in ComfyUI.
 in `.blockflow/`, not in the workflow files.
 
 [My other templates](https://docs.google.com/spreadsheets/d/1NfbfZLzE9GIAD5B_y6xjK1IdW95c14oS1JuIG9QihL8/edit)
+
+[All HearmemanAI RunPod templates](https://hearmemanai.com/runpod-templates/)
