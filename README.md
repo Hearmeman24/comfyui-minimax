@@ -17,8 +17,8 @@ Clips are 768p, 4 to 15 seconds, at 24 fps.
 Set all of this on the template before you click Deploy, not after.
 
 Click Edit Template and open the environment variables tab. `download_minimax_h3` is already set
-to true, so leave it on. A pod without it boots a working but empty ComfyUI, so the workflows open
-with blank loader dropdowns and look broken. The full list is in the next section.
+to true, so leave it on. A pod without it boots a working but empty ComfyUI, with no models and
+no MiniMax H3 workflows. The full list is in the next section.
 
 Give the pod a network volume of at least 110 GB for the default quantized models. 120 GB is
 comfortable and leaves room for your outputs. Full bf16 is much larger: use at least 200 GB, or
@@ -127,7 +127,7 @@ models it needs.
 - [MiniMax H3 image reference pack](https://hearmemanai.com/comfyui-workflows/minimax-h3-refmod-image-pack/)
 - [MiniMax H3 video reference pack](https://hearmemanai.com/comfyui-workflows/minimax-h3-refmod-video-pack/)
 
-**MiniMax H3 Image**
+**MiniMax H3 Image** (set `download_minimax_image` to true to install these two)
 
 - [MiniMax H3 Image text to image](https://hearmemanai.com/comfyui-workflows/minimax-h3-image-text-to-image/)
 - [MiniMax H3 Image editing](https://hearmemanai.com/comfyui-workflows/minimax-h3-image-editing/)

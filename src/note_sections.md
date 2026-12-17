@@ -105,7 +105,7 @@ you deploy, or edit the variables on this pod and restart it.
 
 | Variable | Default | What it does |
 |---|---|---|
-| download_minimax_h3 | unset | Set to true to download the models and install the workflows. Leave it unset and the pod boots with no models. |
+| download_minimax_h3 | true on the RunPod template | Downloads the models and installs the workflows. If you remove it, the pod boots with no models. |
 | minimax_quant | int8 | Which build to download: int8, fp8, nvfp4, or false for full bf16. See below. |
 | LLM_KEY | empty | Your OpenRouter key, for the Auto Prompt workflows. |
 
