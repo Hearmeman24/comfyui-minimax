@@ -16,9 +16,9 @@ Clips are 768p, 4 to 15 seconds, at 24 fps.
 
 Set all of this on the template before you click Deploy, not after.
 
-Click Edit Template and open the environment variables tab. Set `download_minimax_h3` to true. It
-is off by default, and a pod without it boots a working but empty ComfyUI, so the workflows open
-with blank loader dropdowns and look broken. The full list is in the next section.
+Click Edit Template and open the environment variables tab. `download_minimax_h3` is already set
+to true, so leave it on. A pod without it boots a working but empty ComfyUI, with no models and
+no MiniMax H3 workflows. The full list is in the next section.
 
 Give the pod a network volume of at least 110 GB for the default quantized models. 120 GB is
 comfortable and leaves room for your outputs. Full bf16 is much larger: use at least 200 GB, or
@@ -40,8 +40,9 @@ FYI: this template is built for CUDA 13.0 and above.
 
 | Variable | Default | What it does |
 |---|---|---|
-| `download_minimax_h3` | false | Downloads the models and installs all fifteen workflows. Set it to true. |
+| `download_minimax_h3` | true | Downloads the models and installs the fourteen MiniMax H3 workflows: six video workflows, three under `RefMod Studio` and five under `Upscaling`. Leave it on. |
 | `download_minimax_image` | false | Downloads MiniMax H3 Image and installs two workflows for it, text to image and image edit, under `MiniMax H3 Image`. Follows `minimax_quant`. Works independently of `download_minimax_h3`. |
+| `download_p_h3_image` | false | Downloads P-H3 Image and installs two workflows for it, text to image and image editing, under `P-H3 Image`. Works independently of `download_minimax_h3`. |
 | `download_viggle_animate` | false | Downloads the pruned BF16 Viggle-Animate model, original full DMD LoRA, frozen conditioning, video VAE and RIFE 4.26 interpolation weights (`models/frame_interpolation`). No workflows ship for it, and this template does not install the Viggle node pack. Works independently of `download_minimax_h3`. |
 | `minimax_quant` | int8 | Which build to download: int8, fp8, nvfp4, or bf16 (also accepted as false) for the full base. You can leave this alone. |
 | `LLM_KEY` | empty | Optional fallback when the OpenRouter API Key box is blank. I2V/T2V use OpenRouter Simple: box value, then `OPENROUTER_API_KEY`, then `LLM_KEY`. R2V keeps its Reference Pack key box. |
@@ -126,7 +127,7 @@ models it needs.
 - [MiniMax H3 image reference pack](https://hearmemanai.com/comfyui-workflows/minimax-h3-refmod-image-pack/)
 - [MiniMax H3 video reference pack](https://hearmemanai.com/comfyui-workflows/minimax-h3-refmod-video-pack/)
 
-**MiniMax H3 Image**
+**MiniMax H3 Image** (set `download_minimax_image` to true to install these two)
 
 - [MiniMax H3 Image text to image](https://hearmemanai.com/comfyui-workflows/minimax-h3-image-text-to-image/)
 - [MiniMax H3 Image editing](https://hearmemanai.com/comfyui-workflows/minimax-h3-image-editing/)
