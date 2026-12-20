@@ -1,5 +1,11 @@
 # MiniMax-H3 video with its own soundtrack, ComfyUI on RunPod
 
+<p align="center"><a href="https://get.runpod.io/minimax-template"><img src=".github/assets/template-card.webp" alt="MiniMax H3 ComfyUI Runpod template: video with native audio" width="720"></a></p>
+
+<p align="center"><a href="https://get.runpod.io/minimax-template"><img src=".github/assets/deploy-on-runpod.png" alt="Deploy on Runpod" height="44"></a></p>
+
+> **Want every model in one pod?** The [All-in-One template](https://github.com/Hearmeman24/comfyui-aio-template) runs MiniMax H3, Wan 2.2, LTX 2.5 and the image models on one pod. Pick models in a web app, with no environment variables.
+
 Created by HearmemanAI. Something not working, or a question about a workflow? Ask in
 help-and-support on [my Discord](https://discord.gg/ZVWVhT43GW). That is the only place I do
 support, and it is also where new releases are announced.
@@ -156,3 +162,7 @@ in `.blockflow/`, not in the workflow files.
 [My other templates](https://docs.google.com/spreadsheets/d/1NfbfZLzE9GIAD5B_y6xjK1IdW95c14oS1JuIG9QihL8/edit)
 
 [All HearmemanAI RunPod templates](https://hearmemanai.com/runpod-templates/)
+
+---
+
+<p align="center">If this template saves you time, a ⭐ helps other people find it.</p>
