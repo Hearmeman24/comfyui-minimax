@@ -100,6 +100,20 @@ RUN --mount=type=cache,target=/root/.cache/pip \
 # CUDAExecutionProvider assertion and for the no-pip-install-after-it rule.
 RUN python3 -c "import onnxruntime; p = onnxruntime.get_available_providers(); assert 'CUDAExecutionProvider' in p, p; print('onnxruntime providers OK:', p)"
 
+# ComfyUI v0.48.0 ignores the prompt in P-H3 Image: its text encoder's last layer
+# reaches the connector un-normalized (Comfy-Org/ComfyUI#18362). This is upstream's
+# one-line fix (#18368, first released in v0.49.0) on top of the base's pin.
+# Committed, and written to /comfyui-approved-ref, because COMFYUI_VERSION=approved
+# resets /ComfyUI to that ref at boot. A base that already has the fix fails this
+# step (empty cherry-pick): delete the step then.
+RUN set -e; cd /ComfyUI; \
+    git fetch --quiet --depth=2 origin 9e5ee761936faf42fea4fe90de5021e26c26caba; \
+    GIT_COMMITTER_NAME=HearmemanAI GIT_COMMITTER_EMAIL=noreply@hearmemanai.com \
+    GIT_COMMITTER_DATE=2026-12-21T00:00:00Z \
+        git cherry-pick 9e5ee761936faf42fea4fe90de5021e26c26caba; \
+    grep -q 'hidden_states\[:, -1\] = x' comfy/text_encoders/minimax.py; \
+    git rev-parse HEAD > /comfyui-approved-ref
+
 COPY src/start_script.sh /start_script.sh
 RUN chmod +x /start_script.sh
 

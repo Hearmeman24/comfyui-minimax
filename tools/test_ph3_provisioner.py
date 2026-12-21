@@ -87,7 +87,14 @@ class PH3Provisioning(unittest.TestCase):
         self.assertNotIn('git -C /ComfyUI checkout', dockerfile)
         commands = '\n'.join(line for line in dockerfile.splitlines()
                              if not line.lstrip().startswith('#'))
-        self.assertNotIn('/comfyui-approved-ref', commands)
+        # The base owns the ComfyUI version. The one allowed change on top is upstream's
+        # P-H3 fix (Comfy-Org/ComfyUI#18368); a base with v0.49.0 or later has it already.
+        if tuple(map(int, match.groups())) < (0, 49, 0):
+            self.assertEqual(commands.count('/comfyui-approved-ref'), 1)
+            self.assertEqual(re.findall(r'git cherry-pick (\w+)', commands),
+                             ['9e5ee761936faf42fea4fe90de5021e26c26caba'])
+        else:
+            self.assertNotIn('/comfyui-approved-ref', commands)
 
     def test_workflow_gate_and_graphs(self):
         from test_provisioner import assert_graph_integrity
